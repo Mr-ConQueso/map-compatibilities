@@ -1,31 +1,33 @@
-## Domum Ornamentum map colors
+# Map Compatibilities
 
-On NeoForge 1.21.1, Map Compatibilities uses the main crafting material of each Domum Ornamentum architecture block for Xaero’s World Map and Distant Horizons. Xaero uses that material in both Accurate and Vanilla block-color modes. The map and LOD use the material as a stand-in, so thin or translucent pieces can look different at map scale.
+On Minecraft 1.21.1 with NeoForge, maps and distant terrain use a block's applied material for its color. Install any combination of the renderers and block mods below. With no supported pair installed, the compatibility hooks stay off. Each mod's own dependencies still apply, including Create for Copycats++.
 
-The supported versions are Domum Ornamentum 1.0.231, Xaero’s World Map 1.47.0, and Distant Horizons 3.3.3. Install Map Compatibilities on the client for either renderer and on the server if it supplies Distant Horizons LODs. Previously cached areas update as the map or LOD data is rebuilt.
+## Renderers
 
+| Renderer | Version checked | Coverage |
+| --- | --- | --- |
+| Xaero’s World Map | 1.47.0 | Accurate and Vanilla block colors |
+| Xaero’s Minimap | 26.6.0 | Standalone minimap and setups with World Map |
+| JourneyMap | 1.21.1-6.0.11 | Live map reads and client snapshots built from chunks or Minecraft NBT |
+| Distant Horizons | 3.3.3 | Loaded chunks and saved chunk data used to build LODs |
 
-Installation information
-=======
+Install on the client for maps and local LOD generation. Install on the server as well if it supplies Distant Horizons LODs. Existing tiles and LODs may need to be rebuilt. A JourneyMap snapshot received without block entity data cannot recover missing materials.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+The World Map, Distant Horizons, JourneyMap snapshot and Domum hooks target the exact versions listed here. Minimap and JourneyMap live reads can also work on versions with the same block lookup methods.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+## How a material is chosen
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+| Block mod | Version checked | Material |
+| --- | --- | --- |
+| Create | 6.0.10 | Copycat panel or step’s applied block state |
+| Create Copycats++ | 3.0.11 | Single material, or the top part followed by the first populated part in key order |
+| FramedBlocks | 10.6.3 | Primary block camouflage, falling back to the second slot |
+| Domum Ornamentum | 1.0.231 | Main crafting component |
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Each position contributes one representative block state. Thin, transparent and multipart shapes can look different at map scale. Empty or unknown materials keep the renderer’s normal behavior.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+## Development
+
+Run `bash gradlew build` with Java 21. The build runs material and snapshot tests. Optional integration dependencies are compile-only. To try a particular combination with `bash gradlew runClient`, place those mods and their dependencies in `run/mods`.
+
+The project uses Mojang’s [official mappings](https://github.com/NeoForged/NeoForm/blob/main/Mojang.md). See the [NeoForge documentation](https://docs.neoforged.net/) for development setup.
