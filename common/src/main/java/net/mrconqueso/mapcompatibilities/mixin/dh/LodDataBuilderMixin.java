@@ -1,0 +1,53 @@
+package net.mrconqueso.mapcompatibilities.mixin.dh;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import com.seibel.distanthorizons.core.dataObjects.fullData.sources.FullDataSourceV2;
+import com.seibel.distanthorizons.core.dataObjects.transformers.LodDataBuilder;
+import com.seibel.distanthorizons.core.wrapperInterfaces.block.IBlockStateWrapper;
+import com.seibel.distanthorizons.core.wrapperInterfaces.chunk.IChunkWrapper;
+import com.seibel.distanthorizons.core.wrapperInterfaces.misc.IMutableBlockPosWrapper;
+import com.seibel.distanthorizons.core.wrapperInterfaces.world.ILevelWrapper;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+import net.mrconqueso.mapcompatibilities.compat.DhMaterials;
+import net.mrconqueso.mapcompatibilities.compat.MaterialSnapshot;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Mixin(value = LodDataBuilder.class, remap = false)
+abstract class LodDataBuilderMixin {
+    @Inject(method = "createFromChunk", at = @At("HEAD"))
+    private static void mapcompatibilities$captureSnapshot(ILevelWrapper level, IChunkWrapper chunk,
+                                                           CallbackInfoReturnable<FullDataSourceV2> cir,
+                                                           @Share("materials") LocalRef<MaterialSnapshot> materials) {
+        materials.set(DhMaterials.buildSnapshot(chunk));
+    }
+
+    // The first two reads locate the top of the column. The third feeds the vertical run comparison.
+    @WrapOperation(method = "createFromChunk", at = @At(value = "INVOKE", ordinal = 2, target =
+            "Lcom/seibel/distanthorizons/core/wrapperInterfaces/chunk/IChunkWrapper;getBlockState(IIILcom/seibel/distanthorizons/core/wrapperInterfaces/misc/IMutableBlockPosWrapper;Lcom/seibel/distanthorizons/core/wrapperInterfaces/block/IBlockStateWrapper;)Lcom/seibel/distanthorizons/core/wrapperInterfaces/block/IBlockStateWrapper;"))
+    private static IBlockStateWrapper mapcompatibilities$materialBeforeGrouping(
+            IChunkWrapper chunk, int x, int y, int z, IMutableBlockPosWrapper mutablePos, IBlockStateWrapper guess,
+            Operation<IBlockStateWrapper> original, @Local(argsOnly = true) ILevelWrapper level,
+            @Share("materials") LocalRef<MaterialSnapshot> materials) {
+        IBlockStateWrapper state = original.call(chunk, x, y, z, mutablePos, guess);
+        MaterialSnapshot snapshot = materials.get();
+        if (snapshot.entries().isEmpty()
+                || !(state.getWrappedMcObject() instanceof BlockState architecture)
+                || !architecture.hasBlockEntity()) {
+            return state;
+        }
+        long blockPos = BlockPos.asLong(chunk.getMinBlockX() + x, y, chunk.getMinBlockZ() + z);
+        BlockState material = snapshot.materialAt(blockPos, architecture.getBlock());
+        if (material == null) {
+            return state;
+        }
+        return DhMaterials.wrapState(material, level);
+    }
+}

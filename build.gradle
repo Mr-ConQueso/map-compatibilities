@@ -1,188 +1,79 @@
 plugins {
-    id 'java-library'
-    id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.148'
-    id 'idea'
+    id 'architectury-plugin' version '3.4.164'
+    id 'dev.architectury.loom' version '1.10.455' apply false
 }
 
-tasks.named('wrapper', Wrapper).configure {
-    distributionType = Wrapper.DistributionType.BIN
+architectury {
+    minecraft = minecraft_version
 }
 
-version = mod_version
-group = mod_group_id
-
-sourceSets.main.resources {
-    srcDir('src/generated/resources')
-
-    exclude("**/*.bbmodel")
-    exclude("src/generated/**/.cache")
+allprojects {
+    group = mod_group_id
+    version = mod_version
 }
 
-repositories {
-    mavenLocal()
-    mavenCentral()
-    maven {
-        // location of the maven that hosts JEI files since January 2023
-        name = "Jared's maven"
-        url = "https://maven.blamejared.com/"
-    }
-    maven {
-        // location of a maven mirror for JEI files, as a fallback
-        name = "ModMaven"
-        url = "https://modmaven.dev"
-    }
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'dev.architectury.loom'
+    apply plugin: 'architectury-plugin'
 
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = "FTB"
-                url = uri("https://maven.ftb.dev/releases")
-            }
-        }
-        filter {
-            includeGroup("dev.ftb.mods")
-        }
+    base.archivesName = "${mod_id}-${minecraft_version}-${project.name}"
+    java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+    loom.mixin.useLegacyMixinAp = false
+    // Architectury requests the latest loader for its transformer. Use the same version as the game.
+    configurations.configureEach {
+        resolutionStrategy.force "net.fabricmc:fabric-loader:${fabric_loader_version}"
     }
 
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = "Modrinth"
-                url = uri("https://api.modrinth.com/maven")
-            }
-        }
-        filter {
-            includeGroup("maven.modrinth")
-        }
-    }
-
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = "CurseMaven"
-                url = uri("https://cursemaven.com")
-            }
-        }
-        filter {
-            includeGroup("curse.maven")
-        }
-    }
-}
-
-base {
-    archivesName = mod_id
-}
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-
-neoForge {
-    version = project.neo_version
-    addModdingDependenciesTo(sourceSets.test)
-
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
-
-    runs {
-        client {
-            client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        server {
-            server()
-            programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        gameTestServer {
-            type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        }
-
-        data {
-            data()
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
-        }
-
-        configureEach {
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-
-            logLevel = org.slf4j.event.Level.DEBUG
-        }
-    }
-
-    mods {
-        "${mod_id}" {
-            sourceSet(sourceSets.main)
-        }
-    }
-}
-
-configurations {
-    runtimeClasspath.extendsFrom localRuntime
-}
-
-dependencies {
-    testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
-    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.11.4"
-
-    def domum = "curse.maven:domum-ornamentum-527361:7789217"
-    compileOnly domum
-    testImplementation domum
-    // Distant Horizons 3.3.3-1.21.1 includes API 7.2.0.
-    compileOnly "maven.modrinth:uCdwusMi:9w34y8ai"
-
-    compileOnly("dev.ftb.mods:ftb-chunks-neoforge:2101.1.25") { transitive = false }
-    compileOnly("maven.modrinth:wkzK5379:x8PhdsvZ") { transitive = false } // VoxelMap-Updated 1.17.1
-    compileOnly "curse.maven:xaeros-world-map-317780:9067277"
-    compileOnly("maven.modrinth:cO40ZIg3:FWnouoF2") { transitive = false } // Functional Storage 1.5.7
-    compileOnly("maven.modrinth:XxWD5pD3:7Ac6mXbf") { transitive = false } // Applied Energistics 2 19.2.20
-}
-
-tasks.named("processResources", ProcessResources) {
-    var replaceProperties = [
-            minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
-            loader_version_range   : loader_version_range,
-            mod_id                 : mod_id,
-            mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : mod_version,
-    ]
-    inputs.properties replaceProperties
-    filesMatching("META-INF/neoforge.mods.toml") {
-        expand replaceProperties
-    }
-}
-
-publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
-            from components.java
-        }
-    }
     repositories {
-        maven {
-            url "file://${project.projectDir}/repo"
+        mavenCentral()
+        exclusiveContent {
+            forRepository { maven { url = 'https://maven.ftb.dev/releases' } }
+            filter { includeGroup 'dev.ftb.mods' }
+        }
+        exclusiveContent {
+            forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+            filter { includeGroup 'maven.modrinth' }
+        }
+        exclusiveContent {
+            forRepository { maven { url = 'https://cursemaven.com' } }
+            filter { includeGroup 'curse.maven' }
+        }
+        maven { url = 'https://maven.neoforged.net/releases/' }
+    }
+
+    dependencies {
+        minecraft "com.mojang:minecraft:${minecraft_version}"
+        mappings loom.officialMojangMappings()
+        compileOnly 'io.github.llamalad7:mixinextras-common:0.5.4'
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+    }
+
+    test { useJUnitPlatform() }
+    processResources {
+        def metadata = ['mod_id', 'mod_name', 'mod_license', 'mod_version', 'minecraft_version',
+                        'minecraft_version_range', 'neo_version', 'loader_version_range', 'fabric_loader_version']
+                .collectEntries { [(it): project.property(it)] }
+        inputs.properties metadata
+        filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) { expand metadata }
+    }
+}
+
+configure([project(':fabric'), project(':neoforge')]) {
+    configurations {
+        common
+        bundle
+        compileClasspath.extendsFrom common
+        runtimeClasspath.extendsFrom common
+    }
+    dependencies {
+        common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    }
+    jar {
+        dependsOn configurations.bundle
+        from({ configurations.bundle.collect { zipTree(it) } }) {
+            exclude 'META-INF/MANIFEST.MF'
         }
     }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' 
-}
-
-idea {
-    module {
-        downloadSources = true
-        downloadJavadoc = true
-    }
-}
-
-tasks.named('test', Test) {
-    useJUnitPlatform()
-    workingDir = layout.buildDirectory.get().asFile
 }

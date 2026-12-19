@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "net.mrconqueso.mapcompatibilities.mixin.neoforge",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "net.mrconqueso.mapcompatibilities.mixin.CompatMixinPlugin",
+  "mixins": [
+    "dh.ChunkTagParserMixin",
+    "worldid.VoxelMapRegistrationMixin",
+    "domum.TextureDataMixin"
+  ],
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

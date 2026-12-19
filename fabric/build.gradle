@@ -1,0 +1,13 @@
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+configurations.developmentFabric.extendsFrom configurations.common
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    bundle(project(path: ':common', configuration: 'transformProductionFabric')) { transitive = false }
+    modCompileOnly('maven.modrinth:8GYTtjvJ:5lTXFnMW') { transitive = false }
+    modCompileOnly('maven.modrinth:uCdwusMi:9w34y8ai') { transitive = false }
+}

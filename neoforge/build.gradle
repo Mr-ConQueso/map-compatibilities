@@ -1,0 +1,16 @@
+architectury {
+    platformSetupLoomIde()
+    neoForge()
+}
+
+configurations.developmentNeoForge.extendsFrom configurations.common
+dependencies {
+    neoForge "net.neoforged:neoforge:${neo_version}"
+    bundle(project(path: ':common', configuration: 'transformProductionNeoForge')) { transitive = false }
+    def domum = 'curse.maven:domum-ornamentum-527361:7789217'
+    compileOnly domum
+    testImplementation domum
+    compileOnly 'maven.modrinth:uCdwusMi:9w34y8ai'
+    compileOnly('maven.modrinth:wkzK5379:x8PhdsvZ') { transitive = false }
+    compileOnly('maven.modrinth:cO40ZIg3:FWnouoF2') { transitive = false }
+}
