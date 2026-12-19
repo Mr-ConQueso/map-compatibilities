@@ -125,6 +125,7 @@ dependencies {
 
     compileOnly "curse.maven:xaeros-world-map-317780:9067277"
     compileOnly("maven.modrinth:cO40ZIg3:FWnouoF2") { transitive = false } // Functional Storage 1.5.7
+    compileOnly("maven.modrinth:XxWD5pD3:7Ac6mXbf") { transitive = false } // Applied Energistics 2 19.2.20
 }
 
 tasks.named("processResources", ProcessResources) {

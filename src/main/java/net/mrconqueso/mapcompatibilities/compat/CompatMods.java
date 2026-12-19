@@ -9,11 +9,15 @@ public final class CompatMods {
     public static boolean enabled() {
         // Vanilla filled maps sample the server world even without any map mod.
         return domum() || loaded("create") || loaded("copycats") || loaded("framedblocks")
-                || functionalStorage();
+                || functionalStorage() || ae2();
     }
 
     public static boolean clientRenderer() {
         return distantHorizons() || worldMap() || minimap() || journeyMap();
+    }
+
+    public static boolean ae2() {
+        return loaded("ae2");
     }
 
     public static boolean functionalStorage() {

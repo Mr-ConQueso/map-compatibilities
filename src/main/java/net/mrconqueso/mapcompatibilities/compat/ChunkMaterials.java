@@ -19,12 +19,14 @@ import org.jetbrains.annotations.Nullable;
 public final class ChunkMaterials {
     private static final boolean DOMUM = CompatMods.domum();
     private static final boolean STORAGE = CompatMods.functionalStorage();
+    private static final boolean AE2 = CompatMods.ae2();
 
     private ChunkMaterials() {}
 
     public static boolean supports(Block block) {
         return (DOMUM && DomumMaterials.isArchitecture(block))
                 || (STORAGE && StorageMaterials.supports(block))
+                || (AE2 && Ae2Materials.supports(block))
                 || SurfaceMaterials.supports(BuiltInRegistries.BLOCK.getKey(block));
     }
 
@@ -70,6 +72,8 @@ public final class ChunkMaterials {
             material = DomumMaterials.resolve(block, entity, tag, registries);
         } else if (STORAGE && StorageMaterials.supports(block)) {
             material = StorageMaterials.resolve(state, entity, tag);
+        } else if (AE2 && Ae2Materials.supports(block)) {
+            material = Ae2Materials.resolve(entity, tag);
         } else {
             var id = BuiltInRegistries.BLOCK.getKey(block);
             if (!SurfaceMaterials.supports(id)) {
