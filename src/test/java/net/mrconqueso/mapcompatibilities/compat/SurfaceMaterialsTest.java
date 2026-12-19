@@ -2,31 +2,19 @@ package net.mrconqueso.mapcompatibilities.compat;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.List;
 import java.util.Map;
-import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.Bootstrap;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.PalettedContainer;
-import net.neoforged.fml.loading.LoadingModList;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-class SurfaceMaterialsTest {
-    @BeforeAll
-    static void bootstrap() {
-        LoadingModList.of(List.of(), List.of(), List.of(), List.of(), Map.of());
-        SharedConstants.tryDetectVersion();
-        Bootstrap.bootStrap();
-    }
-
+class SurfaceMaterialsTest extends MinecraftTest {
     private static BlockState resolve(String block, String tag) throws Exception {
         ResourceLocation id = ResourceLocation.parse(block);
         assertTrue(SurfaceMaterials.supports(id));

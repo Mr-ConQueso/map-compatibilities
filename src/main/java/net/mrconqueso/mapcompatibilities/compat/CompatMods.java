@@ -12,7 +12,8 @@ public final class CompatMods {
     }
 
     public static boolean domum() {
-        return isVersion("domum_ornamentum", "1.0.231");
+        return isVersion("domum_ornamentum", "1.0.231")
+                || isVersion("domum_ornamentum", "1.0.237-snapshot");
     }
 
     public static boolean distantHorizons() {
