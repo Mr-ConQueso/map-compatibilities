@@ -17,6 +17,7 @@
     "worldid.VoxelMapRequestMixin",
     "worldid.JourneyMapResponseMixin",
     "ClientLevelMixin",
+    "ClientPacketListenerMixin",
     "voxelmap.MapMixin",
     "voxelmap.PersistentMapMixin",
     "ftbchunks.HeightUtilsMixin",

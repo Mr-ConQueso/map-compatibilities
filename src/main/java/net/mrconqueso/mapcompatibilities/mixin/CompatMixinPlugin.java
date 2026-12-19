@@ -17,6 +17,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (!CompatMods.enabled()) {
             return false;
         }
+        if (mixinClassName.endsWith(".ClientLevelMixin") || mixinClassName.endsWith(".ClientPacketListenerMixin")) {
+            return CompatMods.clientRenderer();
+        }
         if (mixinClassName.contains(".mixin.voxelmap.")) {
             return CompatMods.voxelMap();
         }

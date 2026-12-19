@@ -23,6 +23,6 @@ The [README](../README.md) lists supported versions and installation instruction
 ## Validation for a new integration
 
 1. Place two identical host blocks with different materials in the same chunk, including a negative world coordinate. Check the original terrain and both map colors.
-2. Change a material without replacing the host. Clear it, unload the chunk, reopen the world and compare the cached map with a fresh render.
+2. Change a material without replacing the host. Check that the client snapshot updates even when a block entity packet arrives without a block state change. Put test blocks in separate chunks so refreshing one cannot hide a missed update to the other. Clear the materials, unload the chunks, reopen the world and compare the cached map with a fresh render.
 3. For block providers, compare live block entities with saved chunk data. For renderers, check that worker threads only read immutable snapshots.
 4. Launch with the candidate alone, with an existing compatible pair and with the candidate absent. Keep client renderer classes off dedicated servers.
