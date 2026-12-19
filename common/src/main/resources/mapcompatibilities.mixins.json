@@ -6,7 +6,7 @@
   "mixins": [
     "LevelChunkMixin",
     "MapItemMixin",
-    "ServerLevelMixin",
+    "ServerChunkCacheMixin",
     "dh.ChunkUpdateQueueMixin",
     "dh.LodDataBuilderMixin"
   ],
