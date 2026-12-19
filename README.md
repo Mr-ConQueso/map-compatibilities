@@ -1,44 +1,47 @@
-# Map Compatibilities
+# Map Compatibilities for Minecraft 26.2
 
-On Minecraft 1.21.1 with NeoForge, maps and distant terrain use a block's applied material for its color. Install any combination of the renderers and block mods below. Material tracking stays off when no supported block mod is installed. Each mod's own dependencies still apply, including Create for Copycats++.
+Maps and distant terrain use a block's applied material for its color. Choose the **Fabric** or **NeoForge** jar for Minecraft 26.2. Both require Java 25. Install the mod on the client for modded maps and local terrain generation, and on the server for vanilla filled maps and server-generated terrain. Singleplayer uses the client installation for both.
+
+The loaders share the same Architectury code. The built jars include that code and work without a separate Architectury API installation. All integrations are optional. Install each map and block mod's own dependencies, including Fabric API where required. Material tracking stays off until a supported block mod is present.
 
 ## Renderers
 
-| Renderer | Version checked | Coverage |
+| Renderer | Version checked on both loaders | Coverage |
 | --- | --- | --- |
-| Vanilla filled maps | 1.21.1 | Server-side surface and pixel colors, including singleplayer |
-| FTB Chunks | 2101.1.25 | Minimap and large map surface selection and color cache |
-| VoxelMap-Updated | 1.17.1 | Live minimap and persistent world map |
-| Xaero’s World Map | 1.47.0 | Accurate and Vanilla block colors |
-| Xaero’s Minimap | 26.6.0 | Standalone minimap and setups with World Map |
-| JourneyMap | 1.21.1-6.0.11 | Live map reads and client snapshots built from chunks or Minecraft NBT |
-| Distant Horizons | 3.3.3 | Loaded chunks and saved chunk data used to build LODs |
+| Vanilla filled maps | 26.2 | Server surface and pixel colors |
+| VoxelMap-Updated | 26.2-1.17.1 | Live minimap and persistent world map |
+| Xaero’s World Map | 1.47.3 | Accurate and Vanilla block colors |
+| Xaero’s Minimap | 26.6.3 | Standalone minimap and setups with World Map |
+| JourneyMap | 26.2-6.0.12 | Live map reads and snapshots built from chunks or Minecraft NBT |
+| Distant Horizons | 3.4.1 | Loaded and saved chunks used to build LODs |
 
-Install on the client for modded maps and local LOD generation. Install on the server for vanilla filled maps or server-generated Distant Horizons LODs. Existing tiles and LODs may need to be rebuilt. A JourneyMap snapshot received without block entity data cannot recover missing materials.
+The VoxelMap, World Map, Distant Horizons and JourneyMap snapshot hooks check these exact versions. Existing tiles and LODs may need rebuilding. A JourneyMap snapshot received without block entity data cannot recover missing materials.
 
-The World Map, Distant Horizons, JourneyMap snapshot and Domum hooks target the exact versions listed here. Minimap and JourneyMap live reads can also work on versions with the same block lookup methods.
+When using both JourneyMap and VoxelMap versions above, install Map Compatibilities wherever the pair is present. It lets JourneyMap handle their shared world ID channel and forwards incoming IDs to VoxelMap, even without a block mod.
 
-JourneyMap 1.21.1-6.0.11 and VoxelMap-Updated 1.17.1 both register the same world ID channel. If you install both on a client or server, install Map Compatibilities there too. It lets JourneyMap handle the channel and shares incoming world IDs with VoxelMap, even without any block mods.
+## Material providers
 
-## How a material is chosen
+| Material | Fabric version checked | NeoForge version checked | Selection |
+| --- | --- | --- | --- |
+| Create copycats | Create Fly 6.0.9-3 | Create Adapted 6.0.11-adapted-1.26 | Applied block state of the panel or step |
+| Copycats++ | Create Fly port 3.0.7-createfly+mc.26.2-v1.22 | — | Single material or the top part, then the first populated part in key order |
+| Framed blocks | Framed Blocks for Fabric 1.1.58 | FramedBlocks 11.4.0-26.2-dev | Primary camouflage, then secondary. Fabric double panels prefer the front. |
+| Applied Energistics 2 | AE2 Fabricated 26.2.1-alpha.1+fabric | AE2 26.2.1-alpha | Upward-facing cable facade only |
+| Domum Ornamentum | [Fabric port 1.0.0](https://github.com/unknown-wq/Domum-Ornamentum/releases/tag/26.2) | — | Main crafting component, then another applied component. Dynamic timber frames also support saved center and frame materials. |
 
-| Block mod | Version checked | Material |
-| --- | --- | --- |
-| Create | 6.0.10 | Copycat panel or step’s applied block state |
-| Create Copycats++ | 3.0.11 | Single material, or the top part followed by the first populated part in key order |
-| FramedBlocks | 10.6.3 | Primary block camouflage, falling back to the second slot |
-| Functional Storage | 1.5.7 | Framed drawers and controllers use the side material, or the front when facing up |
-| Applied Energistics 2 | 19.2.20 | Upward-facing cable facade. Side-only facades leave the cable unchanged. |
-| Domum Ornamentum | 1.0.231 and 1.0.237-snapshot | Main crafting component, then another applied component if the main one is missing |
+Each position contributes one block state. Thin, transparent and multipart shapes can look different at map scale. Empty or unknown materials keep the renderer’s normal behavior.
 
-All supported block mods feed the same material snapshots to every renderer. Domum Ornamentum dynamic timber frames also support legacy texture data and saved center and frame materials.
-
-Each position contributes one representative block state. Thin, transparent and multipart shapes can look different at map scale. Empty or unknown materials keep the renderer’s normal behavior.
+This branch omits [FTB Chunks](https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge/files/all) and [Functional Storage](https://www.curseforge.com/minecraft/mc-mods/functional-storage/files/all?page=1). Neither project listed a matching 26.2 build when this port was checked.
 
 ## Development
 
-Run `bash gradlew build` with Java 21. The build runs material and snapshot tests. Optional integration dependencies are compile-only. To try a particular combination with `bash gradlew runClient`, place those mods and their dependencies in `run/mods`.
+Use **JDK 25** and run `bash gradlew clean build` from the repository root. The build runs the shared material and snapshot tests and produces these installable jars.
 
-The project uses Mojang’s [official mappings](https://github.com/NeoForged/NeoForm/blob/main/Mojang.md). See the [NeoForge documentation](https://docs.neoforged.net/) for development setup.
+| Loader | Output |
+| --- | --- |
+| Fabric Loader 0.19.5 | `fabric/build/libs/mapcompatibilities-26.2-fabric-1.1.0.jar` |
+| NeoForge 26.2.0.95 | `neoforge/build/libs/mapcompatibilities-26.2-neoforge-1.1.0.jar` |
 
-See [integration notes](docs/compatibility-research.md) for regression checks and future candidates.
+For a development client, place optional integrations and their dependencies in `fabric/run/mods` or `neoforge/run/mods`. Run `bash gradlew :fabric:runClient` or `bash gradlew :neoforge:runClient`. Use `runServer` in the same module for a dedicated server.
+
+See [integration notes](docs/compatibility-research.md) for the regression checks.

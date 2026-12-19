@@ -1,28 +1,27 @@
-# Integration notes for NeoForge 1.21.1
+# Integration checks for Minecraft 26.2
 
-The [README](../README.md) lists supported versions and installation instructions. Material readers publish one immutable snapshot per chunk. Map and LOD workers read those snapshots without querying live block entities.
+The [README](../README.md) lists the versions examined on each loader. The common module uses the public 26.2 class names and Architectury Loom without remapping. Each loader supplies the mod list and physical side through its implementation of `CompatMods`. The loader jars contain the transformed common classes.
 
-## Implemented integrations
+## Snapshot lifecycle
 
-| Integration | Where the material is applied | Regression check |
-| --- | --- | --- |
-| Vanilla filled maps | `MapItem.update` uses the snapshot for the transparent-surface check and final color. Vanilla still samples fluid depth. | On a server with no map mod, hold an unlocked scale-zero map and change a textured slab from gold to red wool. Compare its pixel to a full block of the same material. |
-| [FTB Chunks 2101.1.25](https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge/files/10122163) | The client height scan and `ChunkUpdateTask.runMapTask` use the same material. Changes queue affected columns via `FTBChunksClient.rerender`. Server teleport calculations keep the real block. | Compare the region's cached block index to `MapManager.getBlockColorIndex` for the expected material before and after a material-only update. |
-| [VoxelMap-Updated 1.17.1](https://modrinth.com/mod/voxelmap-updated/version/x8PhdsvZ) | Minimap height and pixel reads resolve materials before the state ID is stored. `PersistentMap.getAndStoreData` resolves chunk reads separately. | Check both the minimap's `FullMapData` and the persistent map. Recheck after changing a material without replacing the host. |
-| JourneyMap 1.21.1-6.0.11 with VoxelMap-Updated 1.17.1 | Both register `worldinfo:world_id` with different payload classes. JourneyMap owns registration and requests when this pair is present. Its client handler forwards decoded IDs to VoxelMap. | Launch with only the two maps and this mod. Check that a world ID response reaches both clients once. Repeat on a dedicated server to check registration. |
-| [Functional Storage 1.5.7](https://modrinth.com/mod/functional-storage/version/1.21-1.5.7) | Live drawers use `FramedTile.getFramedDrawerModelData().getDesign()`. Saved drawers use Titanium's `framedDrawerModelData` compound. | Assign gold to the side and red wool to the front. Rotate the drawer upward and check the map changes to red. Titanium defines its own `facing` property. |
-| [Applied Energistics 2 19.2.20](https://modrinth.com/mod/ae2/version/19.2.20) | The material is the [cable facade](https://guide.appliedenergistics.org/1.21.1/items-blocks-machines/facades/) returned by `getFacade(Direction.UP)` or the saved `facadeUp` state. | Place different facades on the top and north faces. Remove the top facade and confirm that the snapshot no longer substitutes a block at this position. |
+1. Loading a chunk or replacing its packet data captures an immutable snapshot. The snapshot contains one entry per supported block position with a usable material.
+2. On the server, both Create ports can call `ServerChunkCache.blockChanged` directly when changing a copycat material. The hook checks the currently loaded chunk without loading a new one. On the client, the block update and block entity packet handlers queue changes even when the host state stays the same.
+3. At the end of each level tick, dirty chunks publish new snapshots. Map and LOD workers read those snapshots without querying live block entities. Each level owns its pending work.
+4. Saved chunk reads in JourneyMap and Distant Horizons use block entity NBT. JourneyMap copies the affected sections before substituting states, leaving live sections unchanged.
 
-## Candidates for future work
+## Regression checklist
 
-| Candidate | Integration point | What to verify |
-| --- | --- | --- |
-| [BlueMap](https://bluemap.bluecolored.de/wiki/customization/Mods.html) | Lower priority. BlueMap parses mod resources and supports model overrides. Its documentation explains the limit for runtime-generated models. | Establish whether the server renderer can consume per-position block entity data. Static resource packs alone cannot distinguish two identical block states with different skins. The standalone CLI cannot use a live NeoForge chunk snapshot. |
-| [LittleTiles 1.6.0-pre247](https://modrinth.com/mod/littletiles/version/Kwvg9OLW) | `BETiles.allTiles()` exposes pieces with `getState()`, `getVolume()` and an independent color. A first approximation could group by block state and sum volume. | A thin roof can cover a larger hidden piece. A top-surface area calculation would be more accurate for maps. Custom paint needs a tint channel beyond the current block state snapshot. Benchmark dense builds before adopting it. |
+| Target | Check |
+| --- | --- |
+| Loader startup | Launch each client and dedicated server with no integrations, then with a supported material provider. Verify optional classes remain unloaded when their mod is absent. |
+| Vanilla maps | On a server without a map mod, hold an unlocked scale-zero map and change a copycat from gold to red wool. Compare its pixel to a full block of the same material. |
+| VoxelMap and JourneyMap | Launch both maps together, including without a provider. JourneyMap keeps `worldinfo:world_id`, VoxelMap registers its payload under `mapcompatibilities:world_id`, and the JourneyMap handler forwards the result. Check both maps receive the same world ID. |
+| VoxelMap | Compare minimap and persistent map colors after changing a material without replacing the host. |
+| JourneyMap | Compare live reads with snapshots from loaded chunks and Minecraft NBT. Check negative coordinates and two modified sections. |
+| Xaero’s maps | Compare the standalone Minimap with the World Map combination. Check both Accurate and Vanilla colors after a material-only change. |
+| Distant Horizons | Compare fresh and cached LODs from loaded and saved chunks. Change material during a rebuild and verify the latest snapshot wins. |
+| Applied Energistics 2 | Place different facades on the top and north faces. Remove the top facade and confirm that the snapshot leaves the cable alone. |
+| Framed blocks | Check primary and secondary camouflage, including front and back materials on Fabric double panels. |
+| Copycats++ and Domum Ornamentum | Change a secondary part, then remove the preferred material. Compare the resulting fallback before and after a reload. |
 
-## Validation for a new integration
-
-1. Place two identical host blocks with different materials in the same chunk, including a negative world coordinate. Check the original terrain and both map colors.
-2. Change a material without replacing the host. Check that the client snapshot updates even when a block entity packet arrives without a block state change. Put test blocks in separate chunks so refreshing one cannot hide a missed update to the other. Clear the materials, unload the chunks, reopen the world and compare the cached map with a fresh render.
-3. For block providers, compare live block entities with saved chunk data. For renderers, check that worker threads only read immutable snapshots.
-4. Launch with the candidate alone, with an existing compatible pair and with the candidate absent. Keep client renderer classes off dedicated servers.
+Test changes in separate chunks as well as neighboring positions. Clearing the material, unloading the chunk and reopening the world should restore ordinary rendering.
