@@ -20,6 +20,10 @@ public final class CompatMods {
         return FMLEnvironment.dist.isClient() && loaded("voxelmap");
     }
 
+    public static boolean sharedWorldId() {
+        return isVersion("journeymap", "1.21.1-6.0.11") && isVersion("voxelmap", "1.21-1.17.1");
+    }
+
     public static boolean ftbChunks() {
         return FMLEnvironment.dist.isClient() && loaded("ftbchunks");
     }

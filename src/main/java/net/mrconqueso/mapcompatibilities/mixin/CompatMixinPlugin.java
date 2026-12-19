@@ -10,6 +10,10 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        // The two maps register the same channel even when no material providers are installed.
+        if (mixinClassName.contains(".mixin.worldid.")) {
+            return CompatMods.sharedWorldId();
+        }
         if (!CompatMods.enabled()) {
             return false;
         }

@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "net.mrconqueso.mapcompatibilities.mixin.CompatMixinPlugin",
   "mixins": [
+    "worldid.VoxelMapRegistrationMixin",
     "LevelChunkMixin",
     "MapItemMixin",
     "ServerLevelMixin",
@@ -13,6 +14,8 @@
     "dh.LodDataBuilderMixin"
   ],
   "client": [
+    "worldid.VoxelMapRequestMixin",
+    "worldid.JourneyMapResponseMixin",
     "ClientLevelMixin",
     "voxelmap.MapMixin",
     "voxelmap.PersistentMapMixin",

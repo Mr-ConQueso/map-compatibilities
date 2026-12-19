@@ -1,6 +1,6 @@
 # Map Compatibilities
 
-On Minecraft 1.21.1 with NeoForge, maps and distant terrain use a block's applied material for its color. Install any combination of the renderers and block mods below. With no supported block mod installed, the compatibility hooks stay off. Each mod's own dependencies still apply, including Create for Copycats++.
+On Minecraft 1.21.1 with NeoForge, maps and distant terrain use a block's applied material for its color. Install any combination of the renderers and block mods below. Material tracking stays off when no supported block mod is installed. Each mod's own dependencies still apply, including Create for Copycats++.
 
 ## Renderers
 
@@ -17,6 +17,8 @@ On Minecraft 1.21.1 with NeoForge, maps and distant terrain use a block's applie
 Install on the client for modded maps and local LOD generation. Install on the server for vanilla filled maps or server-generated Distant Horizons LODs. Existing tiles and LODs may need to be rebuilt. A JourneyMap snapshot received without block entity data cannot recover missing materials.
 
 The World Map, Distant Horizons, JourneyMap snapshot and Domum hooks target the exact versions listed here. Minimap and JourneyMap live reads can also work on versions with the same block lookup methods.
+
+JourneyMap 1.21.1-6.0.11 and VoxelMap-Updated 1.17.1 both register the same world ID channel. If you install both on a client or server, install Map Compatibilities there too. It lets JourneyMap handle the channel and shares incoming world IDs with VoxelMap, even without any block mods.
 
 ## How a material is chosen
 
