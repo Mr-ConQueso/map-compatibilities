@@ -57,11 +57,16 @@ configure([project(':fabric'), project(':neoforge')]) {
     }
 
     processResources {
-        inputs.property 'version', project.version
+        def metadata = ['mod_id', 'mod_name', 'mod_license', 'mod_version', 'minecraft_version',
+                        'neo_version', 'fabric_loader_version'].collectEntries { [(it): project.property(it)] }
+        inputs.properties metadata
         filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
-            expand version: project.version
+            expand metadata
         }
     }
+
+    // Loom places downloaded client assets in the same directory used by runServer.
+    tasks.named('runServer') { mustRunAfter 'downloadAssets' }
 
     jar {
         dependsOn configurations.bundledCommon

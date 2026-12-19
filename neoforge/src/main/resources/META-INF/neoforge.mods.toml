@@ -1,23 +1,23 @@
 modLoader="javafml"
 loaderVersion="[1,)"
-license="All Rights Reserved"
+license="${mod_license}"
 
 [[mods]]
-modId="mapcompatibilities"
-version="${version}"
-displayName="Map Compatibilities"
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
 authors="Mr.ConQueso"
 description="Uses applied block materials in vanilla maps, minimaps and distant terrain."
 
 [[mixins]]
-config="mapcompatibilities.mixins.json"
+config="${mod_id}.mixins.json"
 
-[[dependencies.mapcompatibilities]]
+[[dependencies.${mod_id}]]
 modId="minecraft"
 type="required"
-versionRange="[26.2]"
+versionRange="[${minecraft_version}]"
 
-[[dependencies.mapcompatibilities]]
+[[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
-versionRange="[26.2.0.95,)"
+versionRange="[${neo_version},)"
