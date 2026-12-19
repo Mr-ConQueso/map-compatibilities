@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "net.mrconqueso.mapcompatibilities.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "net.mrconqueso.mapcompatibilities.mixin.CompatMixinPlugin",
+  "mixins": [
+    "domum.LevelChunkMixin",
+    "domum.TextureDataMixin",
+    "dh.ChunkTagParserMixin",
+    "dh.ChunkUpdateQueueMixin",
+    "dh.LodDataBuilderMixin"
+  ],
+  "client": [
+    "xaero.MapWriterMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

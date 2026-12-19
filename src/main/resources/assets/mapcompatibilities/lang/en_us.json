@@ -1,0 +1,13 @@
+{
+  "itemGroup.mapcompatibilities": "Example Mod Tab",
+  "block.mapcompatibilities.example_block": "Example Block",
+  "item.mapcompatibilities.example_item": "Example Item",
+
+  "mapcompatibilities.configuration.title": "Map Compatibilities Configs",
+  "mapcompatibilities.configuration.section.mapcompatibilities.common.toml": "Map Compatibilities Configs",
+  "mapcompatibilities.configuration.section.mapcompatibilities.common.toml.title": "Map Compatibilities Configs",
+  "mapcompatibilities.configuration.items": "Item List",
+  "mapcompatibilities.configuration.logDirtBlock": "Log Dirt Block",
+  "mapcompatibilities.configuration.magicNumberIntroduction": "Magic Number Text",
+  "mapcompatibilities.configuration.magicNumber": "Magic Number"
+}
