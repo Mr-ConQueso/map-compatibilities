@@ -33,3 +33,5 @@ Each position contributes one representative block state. Thin, transparent and 
 Run `bash gradlew build` with Java 21. The build runs material and snapshot tests. Optional integration dependencies are compile-only. To try a particular combination with `bash gradlew runClient`, place those mods and their dependencies in `run/mods`.
 
 The project uses Mojang’s [official mappings](https://github.com/NeoForged/NeoForm/blob/main/Mojang.md). See the [NeoForge documentation](https://docs.neoforged.net/) for development setup.
+
+See [further integration research](docs/compatibility-research.md) for candidates and verification steps.
