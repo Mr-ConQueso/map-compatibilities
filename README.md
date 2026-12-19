@@ -23,6 +23,7 @@ The World Map, Distant Horizons, JourneyMap snapshot and Domum hooks target the 
 | Create | 6.0.10 | Copycat panel or step’s applied block state |
 | Create Copycats++ | 3.0.11 | Single material, or the top part followed by the first populated part in key order |
 | FramedBlocks | 10.6.3 | Primary block camouflage, falling back to the second slot |
+| Functional Storage | 1.5.7 | Framed drawers and controllers use the side material, or the front when facing up |
 | Domum Ornamentum | 1.0.231 and 1.0.237-snapshot | Main crafting component, then another applied component if the main one is missing |
 
 Domum Ornamentum works with all four renderers. Dynamic timber frames also support legacy texture data and saved center and frame materials.

@@ -26,7 +26,7 @@ displayName="${mod_name}" #mandatory
 authors="Mr.ConQueso"
 
 description='''
-Shows applied materials from Create copycats, Copycats++, FramedBlocks and Domum Ornamentum
+Shows applied materials from Create copycats, Copycats++, FramedBlocks, Functional Storage and Domum Ornamentum
 in vanilla filled maps, Xaero's World Map and Minimap, JourneyMap and Distant Horizons. All integrations are optional.
 '''
 
@@ -97,3 +97,9 @@ config="${mod_id}.mixins.json"
     type="optional"
     ordering="NONE"
     side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="functionalstorage"
+    type="optional"
+    ordering="NONE"
+    side="BOTH"
