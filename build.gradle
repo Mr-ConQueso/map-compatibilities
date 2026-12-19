@@ -1,4 +1,5 @@
 plugins {
+    id 'base'
     id 'architectury-plugin' version '3.4.164'
     id 'dev.architectury.loom' version '1.10.455' apply false
     id 'com.github.johnrengelman.shadow' version '8.1.1' apply false
@@ -9,14 +10,14 @@ architectury {
 }
 
 allprojects {
-    apply plugin: 'java-library'
-    apply plugin: 'architectury-plugin'
     version = mod_version
     group = mod_group_id
-    java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 }
 
 subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'architectury-plugin'
+    java.toolchain.languageVersion = JavaLanguageVersion.of(17)
     ext.loom_fabric_repository = 'https://maven2.fabricmc.net/'
     apply plugin: 'dev.architectury.loom'
     configurations.configureEach {

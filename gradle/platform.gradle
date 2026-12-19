@@ -18,6 +18,7 @@ dependencies {
 shadowJar {
     configurations = [project.configurations.transformedCommon]
     archiveClassifier = 'dev-shadow'
+    destinationDirectory = layout.buildDirectory.dir('devlibs')
 }
 remapJar {
     inputFile.set shadowJar.archiveFile
