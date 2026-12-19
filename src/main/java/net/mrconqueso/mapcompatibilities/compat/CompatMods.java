@@ -13,7 +13,11 @@ public final class CompatMods {
     }
 
     public static boolean clientRenderer() {
-        return distantHorizons() || worldMap() || minimap() || journeyMap() || ftbChunks();
+        return distantHorizons() || worldMap() || minimap() || journeyMap() || ftbChunks() || voxelMap();
+    }
+
+    public static boolean voxelMap() {
+        return FMLEnvironment.dist.isClient() && loaded("voxelmap");
     }
 
     public static boolean ftbChunks() {

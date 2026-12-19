@@ -27,7 +27,7 @@ authors="Mr.ConQueso"
 
 description='''
 Shows applied materials from Create copycats, Copycats++, FramedBlocks, Functional Storage, AE2 and Domum Ornamentum
-in vanilla filled maps, Xaero's World Map and Minimap, JourneyMap, FTB Chunks and Distant Horizons. All integrations are optional.
+in vanilla filled maps, Xaero's World Map and Minimap, JourneyMap, FTB Chunks, VoxelMap and Distant Horizons. All integrations are optional.
 '''
 
 [[mixins]]
@@ -112,6 +112,12 @@ config="${mod_id}.mixins.json"
 
 [[dependencies.${mod_id}]]
     modId="ftbchunks"
+    type="optional"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.${mod_id}]]
+    modId="voxelmap"
     type="optional"
     ordering="NONE"
     side="CLIENT"

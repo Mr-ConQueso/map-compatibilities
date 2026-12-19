@@ -13,6 +13,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (!CompatMods.enabled()) {
             return false;
         }
+        if (mixinClassName.contains(".mixin.voxelmap.")) {
+            return CompatMods.voxelMap();
+        }
         if (mixinClassName.contains(".mixin.ftbchunks.")) {
             return CompatMods.ftbChunks();
         }

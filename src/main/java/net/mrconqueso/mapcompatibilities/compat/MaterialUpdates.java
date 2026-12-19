@@ -21,6 +21,7 @@ public final class MaterialUpdates {
     private static boolean dhEnabled;
     private static boolean worldMapEnabled;
     private static boolean ftbEnabled;
+    private static boolean voxelMapEnabled;
 
     private MaterialUpdates() {}
 
@@ -29,6 +30,7 @@ public final class MaterialUpdates {
         dhEnabled = CompatMods.distantHorizons();
         worldMapEnabled = CompatMods.worldMap();
         ftbEnabled = CompatMods.ftbChunks();
+        voxelMapEnabled = CompatMods.voxelMap();
         NeoForge.EVENT_BUS.addListener(MaterialUpdates::levelLoaded);
         NeoForge.EVENT_BUS.addListener(MaterialUpdates::levelUnloaded);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, MaterialUpdates::chunkLoaded);
@@ -103,6 +105,9 @@ public final class MaterialUpdates {
         if (chunk.getLevel().isClientSide()) {
             if (worldMapEnabled) {
                 XaeroMaterials.invalidate(chunk);
+            }
+            if (voxelMapEnabled) {
+                VoxelMapMaterials.invalidate(chunk);
             }
             if (ftbEnabled) {
                 FtbMaterials.invalidate(chunk, before, after);

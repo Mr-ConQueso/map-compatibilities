@@ -8,6 +8,7 @@ On Minecraft 1.21.1 with NeoForge, maps and distant terrain use a block's applie
 | --- | --- | --- |
 | Vanilla filled maps | 1.21.1 | Server-side surface and pixel colors, including singleplayer |
 | FTB Chunks | 2101.1.25 | Minimap and large map surface selection and color cache |
+| VoxelMap-Updated | 1.17.1 | Live minimap and persistent world map |
 | Xaero’s World Map | 1.47.0 | Accurate and Vanilla block colors |
 | Xaero’s Minimap | 26.6.0 | Standalone minimap and setups with World Map |
 | JourneyMap | 1.21.1-6.0.11 | Live map reads and client snapshots built from chunks or Minecraft NBT |
@@ -28,7 +29,7 @@ The World Map, Distant Horizons, JourneyMap snapshot and Domum hooks target the 
 | Applied Energistics 2 | 19.2.20 | Upward-facing cable facade. Side-only facades leave the cable unchanged. |
 | Domum Ornamentum | 1.0.231 and 1.0.237-snapshot | Main crafting component, then another applied component if the main one is missing |
 
-Domum Ornamentum works with all four renderers. Dynamic timber frames also support legacy texture data and saved center and frame materials.
+All supported block mods feed the same material snapshots to every renderer. Domum Ornamentum dynamic timber frames also support legacy texture data and saved center and frame materials.
 
 Each position contributes one representative block state. Thin, transparent and multipart shapes can look different at map scale. Empty or unknown materials keep the renderer’s normal behavior.
 
