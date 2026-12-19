@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -20,7 +21,8 @@ public final class ChunkMaterials {
     private ChunkMaterials() {}
 
     public static boolean supports(Block block) {
-        return DOMUM && DomumMaterials.isArchitecture(block);
+        return (DOMUM && DomumMaterials.isArchitecture(block))
+                || SurfaceMaterials.supports(BuiltInRegistries.BLOCK.getKey(block));
     }
 
     public static MaterialSnapshot fromLoadedChunk(LevelChunk chunk) {
@@ -56,8 +58,17 @@ public final class ChunkMaterials {
     private static void add(Map<Long, MaterialSnapshot.Entry> entries, BlockPos pos, BlockState state,
                             @Nullable BlockEntity entity, @Nullable CompoundTag tag, HolderLookup.Provider registries) {
         Block block = state.getBlock();
-        BlockState material = DOMUM && DomumMaterials.isArchitecture(block)
-                ? DomumMaterials.resolve(block, entity, tag, registries) : null;
+        BlockState material;
+        if (DOMUM && DomumMaterials.isArchitecture(block)) {
+            material = DomumMaterials.resolve(block, entity, tag, registries);
+        } else {
+            var id = BuiltInRegistries.BLOCK.getKey(block);
+            if (!SurfaceMaterials.supports(id)) {
+                return;
+            }
+            // Use the same format for live entities and DH's offline chunk reads.
+            material = SurfaceMaterials.resolve(id, entity == null ? tag : entity.saveCustomOnly(registries));
+        }
         if (material != null && !material.isAir() && !material.is(block)) {
             entries.put(pos.asLong(), new MaterialSnapshot.Entry(block, material));
         }

@@ -5,12 +5,14 @@
   "plugin": "net.mrconqueso.mapcompatibilities.mixin.CompatMixinPlugin",
   "mixins": [
     "LevelChunkMixin",
+    "ServerLevelMixin",
     "domum.TextureDataMixin",
     "dh.ChunkTagParserMixin",
     "dh.ChunkUpdateQueueMixin",
     "dh.LodDataBuilderMixin"
   ],
   "client": [
+    "ClientLevelMixin",
     "xaero.MapWriterMixin"
   ],
   "injectors": {

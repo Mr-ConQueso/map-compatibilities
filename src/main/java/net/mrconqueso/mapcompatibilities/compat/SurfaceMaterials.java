@@ -1,0 +1,58 @@
+package net.mrconqueso.mapcompatibilities.compat;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+
+final class SurfaceMaterials {
+    private SurfaceMaterials() {}
+
+    static boolean supports(ResourceLocation id) {
+        return switch (id.getNamespace()) {
+            case "create" -> id.getPath().startsWith("copycat_");
+            case "copycats", "framedblocks" -> true;
+            default -> false;
+        };
+    }
+
+    @Nullable
+    static BlockState resolve(ResourceLocation id, @Nullable CompoundTag tag) {
+        if (tag == null) {
+            return null;
+        }
+        if (id.getNamespace().equals("framedblocks")) {
+            BlockState first = read(tag.getCompound("camo").getCompound("state"));
+            return first != null ? first : read(tag.getCompound("camo_two").getCompound("state"));
+        }
+
+        BlockState single = read(tag.getCompound("Material"));
+        if (single != null || !id.getNamespace().equals("copycats")) {
+            return single;
+        }
+        // Multipart Copycats++ has no universal top face. Prefer a named top,
+        // then use stable part order so reloading a chunk cannot change its color.
+        CompoundTag parts = tag.getCompound("material_data");
+        BlockState top = read(parts.getCompound("top").getCompound("material"));
+        if (top != null) {
+            return top;
+        }
+        for (String part : parts.getAllKeys().stream().sorted().toList()) {
+            BlockState material = read(parts.getCompound(part).getCompound("material"));
+            if (material != null) {
+                return material;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private static BlockState read(CompoundTag state) {
+        String name = state.getString("Name");
+        if (name.isEmpty() || name.equals("create:copycat_base") || name.equals("copycats:copycat_base")) {
+            return null;
+        }
+        return BlockState.CODEC.parse(NbtOps.INSTANCE, state).result().filter(value -> !value.isAir()).orElse(null);
+    }
+}

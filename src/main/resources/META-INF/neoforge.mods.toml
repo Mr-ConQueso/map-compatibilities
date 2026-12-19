@@ -69,3 +69,21 @@ config="${mod_id}.mixins.json"
 
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
+
+[[dependencies.${mod_id}]]
+    modId="create"
+    type="optional"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="copycats"
+    type="optional"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="framedblocks"
+    type="optional"
+    ordering="NONE"
+    side="BOTH"

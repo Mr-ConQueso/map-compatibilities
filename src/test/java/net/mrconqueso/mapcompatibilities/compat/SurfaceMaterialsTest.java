@@ -1,0 +1,70 @@
+package net.mrconqueso.mapcompatibilities.compat;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.util.List;
+import java.util.Map;
+import net.minecraft.SharedConstants;
+import net.minecraft.nbt.TagParser;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.Bootstrap;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.fml.loading.LoadingModList;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+class SurfaceMaterialsTest {
+    @BeforeAll
+    static void bootstrap() {
+        LoadingModList.of(List.of(), List.of(), List.of(), List.of(), Map.of());
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
+    }
+
+    private static BlockState resolve(String block, String tag) throws Exception {
+        ResourceLocation id = ResourceLocation.parse(block);
+        assertTrue(SurfaceMaterials.supports(id));
+        return SurfaceMaterials.resolve(id, TagParser.parseTag(tag));
+    }
+
+    @Test
+    void singleCopycatsPreserveProperties() throws Exception {
+        String tag = "{Material:{Name:'minecraft:redstone_lamp',Properties:{lit:'true'}}}";
+        BlockState lit = Blocks.REDSTONE_LAMP.defaultBlockState().setValue(BlockStateProperties.LIT, true);
+        assertSame(lit, resolve("create:copycat_panel", tag));
+        assertSame(lit, resolve("copycats:copycat_block", tag));
+        assertFalse(SurfaceMaterials.supports(ResourceLocation.parse("create:depot")));
+    }
+
+    @Test
+    void multipartUsesTopThenFirstPopulatedPart() throws Exception {
+        String tag = "{material_data:{bottom:{material:{Name:'minecraft:stone'}},top:{material:{Name:'minecraft:glass'}}}}";
+        assertSame(Blocks.GLASS.defaultBlockState(), resolve("copycats:copycat_slab", tag));
+        assertSame(Blocks.STONE.defaultBlockState(), resolve("copycats:copycat_slab", tag.replace("minecraft:glass", "create:copycat_base")));
+    }
+
+    @Test
+    void framesUsePrimaryThenSecondaryCamo() throws Exception {
+        String tag = "{camo:{state:{Name:'minecraft:bricks'}},camo_two:{state:{Name:'minecraft:dirt'}}}";
+        assertSame(Blocks.BRICKS.defaultBlockState(), resolve("framedblocks:framed_double_slab", tag));
+        assertSame(Blocks.DIRT.defaultBlockState(), resolve("framedblocks:framed_double_slab", tag.replace("bricks", "air")));
+    }
+
+    @Test
+    void invalidAndEmptyMaterialsLeaveOriginalAlone() throws Exception {
+        assertNull(resolve("create:copycat_step", "{Material:{Name:'create:copycat_base'}}"));
+        assertNull(resolve("copycats:copycat_block", "{Material:{Name:'missing:block'}}"));
+        assertNull(resolve("framedblocks:framed_cube", "{camo:{}}"));
+    }
+
+    @Test
+    void snapshotGuardsReplacedBlocksAndHashesStateChanges() {
+        BlockState lamp = Blocks.REDSTONE_LAMP.defaultBlockState();
+        var first = MaterialSnapshot.of(Map.of(1L, new MaterialSnapshot.Entry(Blocks.STONE, lamp)));
+        var second = MaterialSnapshot.of(Map.of(1L, new MaterialSnapshot.Entry(Blocks.STONE, lamp.cycle(BlockStateProperties.LIT))));
+        assertNull(first.materialAt(1L, Blocks.DIRT));
+        assertNotEquals(first.addToChunkHash(42), second.addToChunkHash(42));
+    }
+}

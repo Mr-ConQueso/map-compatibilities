@@ -66,6 +66,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
     version = project.neo_version
+    addModdingDependenciesTo(sourceSets.test)
 
     parchment {
         mappingsVersion = project.parchment_mappings_version
@@ -113,6 +114,9 @@ configurations {
 }
 
 dependencies {
+    testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.11.4"
+
     compileOnly "curse.maven:domum-ornamentum-527361:7789217"
     // Distant Horizons 3.3.3-1.21.1 includes API 7.2.0.
     compileOnly "maven.modrinth:uCdwusMi:9w34y8ai"
@@ -158,4 +162,9 @@ idea {
         downloadSources = true
         downloadJavadoc = true
     }
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    workingDir = layout.buildDirectory.get().asFile
 }

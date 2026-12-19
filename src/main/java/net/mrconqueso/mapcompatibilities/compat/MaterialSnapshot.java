@@ -18,7 +18,7 @@ public record MaterialSnapshot(Map<Long, Entry> entries, int fingerprint) {
             Entry entry = entries.get(position);
             hash = 31 * hash + Long.hashCode(position);
             hash = 31 * hash + BuiltInRegistries.BLOCK.getKey(entry.original()).hashCode();
-            hash = 31 * hash + BuiltInRegistries.BLOCK.getKey(entry.material().getBlock()).hashCode();
+            hash = 31 * hash + entry.material().toString().hashCode();
         }
         return new MaterialSnapshot(Map.copyOf(entries), hash);
     }
