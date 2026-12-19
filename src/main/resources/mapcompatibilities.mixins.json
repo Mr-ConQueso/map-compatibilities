@@ -13,6 +13,9 @@
   ],
   "client": [
     "ClientLevelMixin",
+    "journeymap.ChunkMDMixin",
+    "journeymap.SnapshotAccessor",
+    "journeymap.SnapshotMixin",
     "minimap.MinimapWriterMixin",
     "xaero.MapWriterMixin"
   ],

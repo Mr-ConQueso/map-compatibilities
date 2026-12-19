@@ -5,12 +5,16 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.chunk.PalettedContainer;
 import net.neoforged.fml.loading.LoadingModList;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -66,5 +70,20 @@ class SurfaceMaterialsTest {
         var second = MaterialSnapshot.of(Map.of(1L, new MaterialSnapshot.Entry(Blocks.STONE, lamp.cycle(BlockStateProperties.LIT))));
         assertNull(first.materialAt(1L, Blocks.DIRT));
         assertNotEquals(first.addToChunkHash(42), second.addToChunkHash(42));
+    }
+
+    @Test
+    void journeySnapshotCopiesOnlyAffectedSectionsAndHandlesNegativeCoordinates() {
+        var states = new PalettedContainer<>(Block.BLOCK_STATE_REGISTRY, Blocks.AIR.defaultBlockState(),
+                PalettedContainer.Strategy.SECTION_STATES);
+        var live = new LevelChunkSection(states, null);
+        live.setBlockState(15, 15, 2, Blocks.STONE.defaultBlockState());
+        LevelChunkSection[] sections = {live, live};
+        var entry = new MaterialSnapshot.Entry(Blocks.STONE, Blocks.BRICKS.defaultBlockState());
+        var snapshot = MaterialSnapshot.of(Map.of(BlockPos.asLong(-17, -1, 34), entry));
+        snapshot.applyToMapSections(sections, -2);
+        assertSame(live, sections[0]);
+        assertSame(Blocks.STONE.defaultBlockState(), live.getBlockState(15, 15, 2));
+        assertSame(Blocks.BRICKS.defaultBlockState(), sections[1].getBlockState(15, 15, 2));
     }
 }

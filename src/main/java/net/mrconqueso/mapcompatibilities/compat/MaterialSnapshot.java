@@ -2,11 +2,12 @@ package net.mrconqueso.mapcompatibilities.compat;
 
 import java.util.Map;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import org.jetbrains.annotations.Nullable;
 
 public record MaterialSnapshot(Map<Long, Entry> entries, int fingerprint) {
@@ -42,6 +43,32 @@ public record MaterialSnapshot(Map<Long, Entry> entries, int fingerprint) {
                 origin.getMinBlockZ() + (pos.getZ() & 15));
         BlockState material = ((MaterialChunk) chunk).mapcompatibilities$getMaterials().materialAt(key, original.getBlock());
         return material == null ? original : material;
+    }
+
+    // JourneyMap copies the section array, but shares its elements with the live chunk.
+    public void applyToMapSections(LevelChunkSection[] sections, int minSection) {
+        if (entries.isEmpty()) {
+            return;
+        }
+        boolean[] copied = new boolean[sections.length];
+        entries.forEach((key, entry) -> {
+            int index = (BlockPos.getY(key) >> 4) - minSection;
+            if (index < 0 || index >= sections.length || sections[index] == null) {
+                return;
+            }
+            int x = BlockPos.getX(key) & 15;
+            int y = BlockPos.getY(key) & 15;
+            int z = BlockPos.getZ(key) & 15;
+            LevelChunkSection section = sections[index];
+            if (!section.getBlockState(x, y, z).is(entry.original())) {
+                return;
+            }
+            if (!copied[index]) {
+                sections[index] = new LevelChunkSection(section.getStates().copy(), section.getBiomes());
+                copied[index] = true;
+            }
+            sections[index].setBlockState(x, y, z, entry.material());
+        });
     }
 
     public int addToChunkHash(int chunkHash) {

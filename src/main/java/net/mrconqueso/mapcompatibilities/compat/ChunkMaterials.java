@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.LevelChunkSection;
 import org.jetbrains.annotations.Nullable;
 
 public final class ChunkMaterials {
@@ -42,14 +43,18 @@ public final class ChunkMaterials {
         return MaterialSnapshot.of(entries);
     }
 
-    public static MaterialSnapshot fromChunkTag(LevelChunk chunk, ChunkPos chunkPos, CompoundTag chunkTag, HolderLookup.Provider registries) {
+    public static MaterialSnapshot fromChunkTag(LevelChunkSection[] sections, int minSection, ChunkPos chunkPos,
+                                                CompoundTag chunkTag, HolderLookup.Provider registries) {
         Map<Long, MaterialSnapshot.Entry> entries = new HashMap<>();
         ListTag entities = chunkTag.getList("block_entities", Tag.TAG_COMPOUND);
         for (int i = 0; i < entities.size(); i++) {
             CompoundTag tag = entities.getCompound(i);
             BlockPos pos = BlockEntity.getPosFromTag(tag);
-            if ((pos.getX() >> 4) == chunkPos.x && (pos.getZ() >> 4) == chunkPos.z && !chunk.isOutsideBuildHeight(pos)) {
-                add(entries, pos, chunk.getBlockState(pos), null, tag, registries);
+            int index = (pos.getY() >> 4) - minSection;
+            if ((pos.getX() >> 4) == chunkPos.x && (pos.getZ() >> 4) == chunkPos.z
+                    && index >= 0 && index < sections.length && sections[index] != null) {
+                BlockState state = sections[index].getBlockState(pos.getX() & 15, pos.getY() & 15, pos.getZ() & 15);
+                add(entries, pos, state, null, tag, registries);
             }
         }
         return MaterialSnapshot.of(entries);

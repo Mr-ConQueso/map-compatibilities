@@ -8,7 +8,7 @@ public final class CompatMods {
 
     public static boolean enabled() {
         return (domum() || loaded("create") || loaded("copycats") || loaded("framedblocks"))
-                && (distantHorizons() || worldMap() || minimap());
+                && (distantHorizons() || worldMap() || minimap() || journeyMap());
     }
 
     public static boolean domum() {
@@ -25,6 +25,14 @@ public final class CompatMods {
 
     public static boolean minimap() {
         return FMLEnvironment.dist.isClient() && loaded("xaerominimap");
+    }
+
+    public static boolean journeyMap() {
+        return FMLEnvironment.dist.isClient() && loaded("journeymap");
+    }
+
+    public static boolean journeySnapshots() {
+        return journeyMap() && isVersion("journeymap", "1.21.1-6.0.11");
     }
 
     private static boolean loaded(String id) {

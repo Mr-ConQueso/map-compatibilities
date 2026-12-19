@@ -22,7 +22,7 @@ abstract class ChunkTagParserMixin {
         ChunkWrapper_neoforge wrapper = cir.getReturnValue();
         if (wrapper != null && wrapper.getChunk() instanceof LevelChunk chunk) {
             ((MaterialChunk) chunk).mapcompatibilities$setMaterials(
-                    ChunkMaterials.fromChunkTag(chunk, pos, tag, level.registryAccess()));
+                    ChunkMaterials.fromChunkTag(chunk.getSections(), chunk.getMinSection(), pos, tag, level.registryAccess()));
         }
     }
 }

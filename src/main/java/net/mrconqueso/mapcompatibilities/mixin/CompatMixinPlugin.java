@@ -16,6 +16,12 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.dh.")) {
             return CompatMods.distantHorizons();
         }
+        if (mixinClassName.contains(".mixin.journeymap.")) {
+            if (mixinClassName.endsWith("SnapshotMixin") || mixinClassName.endsWith("SnapshotAccessor")) {
+                return CompatMods.journeySnapshots();
+            }
+            return CompatMods.journeyMap();
+        }
         if (mixinClassName.contains(".mixin.minimap.")) {
             return CompatMods.minimap();
         }
