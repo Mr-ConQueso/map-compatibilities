@@ -6,6 +6,10 @@ import net.neoforged.fml.loading.FMLLoader;
 public final class CompatMods {
     private CompatMods() {}
 
+    public static boolean enabled() {
+        return domum() && (distantHorizons() || xaero());
+    }
+
     public static boolean domum() {
         return isVersion("domum_ornamentum", "1.0.231");
     }

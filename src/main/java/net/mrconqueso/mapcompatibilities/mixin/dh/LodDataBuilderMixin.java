@@ -17,7 +17,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.mrconqueso.mapcompatibilities.compat.DhMaterials;
-import net.mrconqueso.mapcompatibilities.compat.DomumMaterials;
 import net.mrconqueso.mapcompatibilities.compat.MaterialSnapshot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -44,7 +43,7 @@ abstract class LodDataBuilderMixin {
         MaterialSnapshot snapshot = materials.get();
         if (snapshot.entries().isEmpty() || !(chunk instanceof ChunkWrapper_neoforge wrapped)
                 || !(state.getWrappedMcObject() instanceof BlockState architecture)
-                || !DomumMaterials.isArchitecture(architecture.getBlock())) {
+                || !architecture.hasBlockEntity()) {
             return state;
         }
         ChunkPos pos = wrapped.getChunk().getPos();

@@ -93,7 +93,7 @@ public final class MaterialUpdates {
     private static boolean capture(LevelChunk chunk) {
         MaterialChunk materials = (MaterialChunk) chunk;
         MaterialSnapshot before = materials.mapcompatibilities$getMaterials();
-        MaterialSnapshot after = DomumMaterials.fromLoadedChunk(chunk);
+        MaterialSnapshot after = ChunkMaterials.fromLoadedChunk(chunk);
         if (before.equals(after)) {
             return false;
         }

@@ -4,7 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "net.mrconqueso.mapcompatibilities.mixin.CompatMixinPlugin",
   "mixins": [
-    "domum.LevelChunkMixin",
+    "LevelChunkMixin",
     "domum.TextureDataMixin",
     "dh.ChunkTagParserMixin",
     "dh.ChunkUpdateQueueMixin",

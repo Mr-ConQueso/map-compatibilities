@@ -63,7 +63,7 @@ public class MapCompatibilities {
         CREATIVE_MODE_TABS.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
-        if (CompatMods.domum() && (CompatMods.distantHorizons() || CompatMods.xaero())) {
+        if (CompatMods.enabled()) {
             MaterialUpdates.register();
         }
 

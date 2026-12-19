@@ -1,9 +1,9 @@
-package net.mrconqueso.mapcompatibilities.mixin.domum;
+package net.mrconqueso.mapcompatibilities.mixin;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.mrconqueso.mapcompatibilities.compat.DomumMaterials;
+import net.mrconqueso.mapcompatibilities.compat.ChunkMaterials;
 import net.mrconqueso.mapcompatibilities.compat.MaterialChunk;
 import net.mrconqueso.mapcompatibilities.compat.MaterialSnapshot;
 import net.mrconqueso.mapcompatibilities.compat.MaterialUpdates;
@@ -43,7 +43,7 @@ abstract class LevelChunkMixin implements MaterialChunk {
 
     @Inject(method = "setBlockEntity", at = @At("RETURN"))
     private void mapcompatibilities$entitySet(BlockEntity entity, CallbackInfo ci) {
-        if (DomumMaterials.isArchitecture(entity.getBlockState().getBlock())
+        if (ChunkMaterials.supports(entity.getBlockState().getBlock())
                 || mapcompatibilities$materials.entries().containsKey(entity.getBlockPos().asLong())) {
             MaterialUpdates.markDirty((LevelChunk) (Object) this);
         }

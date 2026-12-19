@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (!CompatMods.domum()) {
+        if (!CompatMods.enabled()) {
             return false;
         }
         if (mixinClassName.contains(".mixin.dh.")) {
@@ -19,7 +19,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.xaero.")) {
             return CompatMods.xaero();
         }
-        return CompatMods.distantHorizons() || CompatMods.xaero();
+        return !mixinClassName.contains(".mixin.domum.") || CompatMods.domum();
     }
 
     @Override

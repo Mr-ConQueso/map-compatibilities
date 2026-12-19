@@ -7,7 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.mrconqueso.mapcompatibilities.compat.DomumMaterials;
+import net.mrconqueso.mapcompatibilities.compat.ChunkMaterials;
 import net.mrconqueso.mapcompatibilities.compat.MaterialChunk;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,7 +22,7 @@ abstract class ChunkTagParserMixin {
         ChunkWrapper_neoforge wrapper = cir.getReturnValue();
         if (wrapper != null && wrapper.getChunk() instanceof LevelChunk chunk) {
             ((MaterialChunk) chunk).mapcompatibilities$setMaterials(
-                    DomumMaterials.fromChunkTag(chunk, pos, tag, level.registryAccess()));
+                    ChunkMaterials.fromChunkTag(chunk, pos, tag, level.registryAccess()));
         }
     }
 }
