@@ -1,6 +1,13 @@
-# Integration notes for NeoForge 1.21.1
+# Integration notes for Fabric and NeoForge 1.21.1
 
 The [README](../README.md) lists supported versions and installation instructions. Material readers publish one immutable snapshot per chunk. Map and LOD workers read those snapshots without querying live block entities.
+
+## Loader-specific checks
+
+- Change a Create copycat material on either loader or a ReFramed theme on Fabric. Keep the chunk loaded and verify that an unlocked vanilla map updates. Both mods can call `ServerChunkCache.blockChanged` directly without going through `ServerLevel.sendBlockUpdated`.
+- On Fabric check the second ReFramed theme (`s2`) with an empty first theme (`s1`). Repeat with the second camouflage slot of a `framedblocks_fabric` block.
+- Fabric Functional Storage exposes its live design via the render attachment and saves it in `Style`. NeoForge uses the Titanium data described below. Verify the same orientation rule on both loaders.
+- With both world ID mods installed, Fabric skips VoxelMap’s duplicate payload registrations and receivers. NeoForge skips its duplicate channel registration. Check that the other VoxelMap channels still work.
 
 ## Implemented integrations
 
