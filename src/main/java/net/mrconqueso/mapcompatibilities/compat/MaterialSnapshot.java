@@ -1,6 +1,9 @@
 package net.mrconqueso.mapcompatibilities.compat;
 
 import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,6 +30,18 @@ public record MaterialSnapshot(Map<Long, Entry> entries, int fingerprint) {
     public BlockState materialAt(long position, Block original) {
         Entry entry = entries.get(position);
         return entry != null && entry.original() == original ? entry.material() : null;
+    }
+
+    // Map writers can pass either local or world X/Z to LevelChunk.getBlockState.
+    public static BlockState mapState(LevelChunk chunk, BlockPos pos, BlockState original) {
+        if (original == null || !original.hasBlockEntity()) {
+            return original;
+        }
+        ChunkPos origin = chunk.getPos();
+        long key = BlockPos.asLong(origin.getMinBlockX() + (pos.getX() & 15), pos.getY(),
+                origin.getMinBlockZ() + (pos.getZ() & 15));
+        BlockState material = ((MaterialChunk) chunk).mapcompatibilities$getMaterials().materialAt(key, original.getBlock());
+        return material == null ? original : material;
     }
 
     public int addToChunkHash(int chunkHash) {

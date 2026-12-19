@@ -7,7 +7,8 @@ public final class CompatMods {
     private CompatMods() {}
 
     public static boolean enabled() {
-        return (domum() || loaded("create") || loaded("copycats") || loaded("framedblocks")) && (distantHorizons() || xaero());
+        return (domum() || loaded("create") || loaded("copycats") || loaded("framedblocks"))
+                && (distantHorizons() || worldMap() || minimap());
     }
 
     public static boolean domum() {
@@ -18,8 +19,12 @@ public final class CompatMods {
         return isVersion("distanthorizons", "3.3.3");
     }
 
-    public static boolean xaero() {
+    public static boolean worldMap() {
         return FMLEnvironment.dist.isClient() && isVersion("xaeroworldmap", "1.47.0");
+    }
+
+    public static boolean minimap() {
+        return FMLEnvironment.dist.isClient() && loaded("xaerominimap");
     }
 
     private static boolean loaded(String id) {

@@ -18,13 +18,13 @@ import org.jetbrains.annotations.Nullable;
 public final class MaterialUpdates {
     private static final Map<Level, PendingUpdates> LEVELS = new ConcurrentHashMap<>();
     private static boolean dhEnabled;
-    private static boolean xaeroEnabled;
+    private static boolean worldMapEnabled;
 
     private MaterialUpdates() {}
 
     public static void register() {
         dhEnabled = CompatMods.distantHorizons();
-        xaeroEnabled = CompatMods.xaero();
+        worldMapEnabled = CompatMods.worldMap();
         NeoForge.EVENT_BUS.addListener(MaterialUpdates::levelLoaded);
         NeoForge.EVENT_BUS.addListener(MaterialUpdates::levelUnloaded);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, MaterialUpdates::chunkLoaded);
@@ -69,7 +69,7 @@ public final class MaterialUpdates {
             if (level instanceof ServerLevel server && !server.getServer().isSameThread()) {
                 markDirty(chunk);
             } else if (capture(chunk)) {
-                if (xaeroEnabled && level.isClientSide()) {
+                if (worldMapEnabled && level.isClientSide()) {
                     XaeroMaterials.invalidate(chunk);
                 }
                 if (dhEnabled) {
@@ -114,7 +114,7 @@ public final class MaterialUpdates {
             }
             LevelChunk chunk = level.getChunkSource().getChunkNow(ChunkPos.getX(pos), ChunkPos.getZ(pos));
             if (chunk != null && capture(chunk)) {
-                if (xaeroEnabled && level.isClientSide()) {
+                if (worldMapEnabled && level.isClientSide()) {
                     XaeroMaterials.invalidate(chunk);
                 }
                 if (dhEnabled) {

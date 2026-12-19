@@ -16,8 +16,11 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.contains(".mixin.dh.")) {
             return CompatMods.distantHorizons();
         }
+        if (mixinClassName.contains(".mixin.minimap.")) {
+            return CompatMods.minimap();
+        }
         if (mixinClassName.contains(".mixin.xaero.")) {
-            return CompatMods.xaero();
+            return CompatMods.worldMap();
         }
         return !mixinClassName.contains(".mixin.domum.") || CompatMods.domum();
     }
