@@ -17,8 +17,33 @@ import org.junit.jupiter.api.Test;
 class SurfaceMaterialsTest extends MinecraftTest {
     private static BlockState resolve(String block, String tag) throws Exception {
         ResourceLocation id = ResourceLocation.parse(block);
-        assertTrue(SurfaceMaterials.supports(id));
+        assertTrue(SurfaceMaterials.supports(id, true));
         return SurfaceMaterials.resolve(id, TagParser.parseTag(tag));
+    }
+
+    @Test
+    void oritechRequiresTheAddonForBothPipesAndConnections() throws Exception {
+        String tag = "{'oritech_reframed:pipe_facade':{Material:{Name:'minecraft:redstone_lamp',Properties:{lit:'true'}}}}";
+        BlockState lit = Blocks.REDSTONE_LAMP.defaultBlockState().setValue(BlockStateProperties.LIT, true);
+        for (String type : new String[]{"item_pipe", "energy_pipe", "fluid_pipe", "superconductor"}) {
+            String pipe = "oritech:framed_" + type;
+            for (String block : new String[]{pipe, pipe + "_connection"}) {
+                assertFalse(SurfaceMaterials.supports(ResourceLocation.parse(block), false));
+                assertSame(lit, resolve(block, tag));
+            }
+        }
+        assertFalse(SurfaceMaterials.supports(ResourceLocation.parse("oritech:item_pipe_connection"), true));
+        assertFalse(SurfaceMaterials.supports(ResourceLocation.parse("oritech:framed_machine"), true));
+    }
+
+    @Test
+    void oritechUsesLegacyFacadesOnlyWhenTheCurrentCompoundIsAbsent() throws Exception {
+        String pipe = "oritech:framed_item_pipe";
+        String legacy = "'eotf_space:pipe_facade':{Material:{Name:'minecraft:stone'}}";
+        assertSame(Blocks.STONE.defaultBlockState(), resolve(pipe, "{" + legacy + "}"));
+        assertNull(resolve(pipe, "{" + legacy + ",'oritech_reframed:pipe_facade':{}}"));
+        assertNull(resolve(pipe, "{Material:{Name:'minecraft:stone'}}"));
+        assertNull(resolve(pipe, "{'oritech_reframed:pipe_facade':{Material:{Name:'missing:block'}}}"));
     }
 
     @Test
@@ -27,7 +52,7 @@ class SurfaceMaterialsTest extends MinecraftTest {
         BlockState lit = Blocks.REDSTONE_LAMP.defaultBlockState().setValue(BlockStateProperties.LIT, true);
         assertSame(lit, resolve("create:copycat_panel", tag));
         assertSame(lit, resolve("copycats:copycat_block", tag));
-        assertFalse(SurfaceMaterials.supports(ResourceLocation.parse("create:depot")));
+        assertFalse(SurfaceMaterials.supports(ResourceLocation.parse("create:depot"), false));
     }
 
     @Test

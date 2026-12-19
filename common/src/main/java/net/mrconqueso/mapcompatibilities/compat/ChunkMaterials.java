@@ -19,12 +19,13 @@ import org.jetbrains.annotations.Nullable;
 
 public final class ChunkMaterials {
     private static final boolean AE2 = CompatMods.loaded("ae2");
+    private static final boolean ORITECH_REFRAMED = CompatMods.loaded("oritech_reframed");
 
     private ChunkMaterials() {}
 
     public static boolean supports(Block block) {
         return (AE2 && Ae2Materials.supports(block)) || supportsPlatformBlock(block)
-                || SurfaceMaterials.supports(BuiltInRegistries.BLOCK.getKey(block));
+                || SurfaceMaterials.supports(BuiltInRegistries.BLOCK.getKey(block), ORITECH_REFRAMED);
     }
 
     @ExpectPlatform
@@ -83,7 +84,7 @@ public final class ChunkMaterials {
             material = platformMaterial(state, entity, tag, registries);
         } else {
             var id = BuiltInRegistries.BLOCK.getKey(block);
-            if (!SurfaceMaterials.supports(id)) {
+            if (!SurfaceMaterials.supports(id, ORITECH_REFRAMED)) {
                 return;
             }
             // Use the same format for live entities and DH's offline chunk reads.

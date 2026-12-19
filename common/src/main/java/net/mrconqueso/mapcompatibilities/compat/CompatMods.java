@@ -8,7 +8,8 @@ public final class CompatMods {
     public static boolean enabled() {
         // Vanilla filled maps sample the server world even without any map mod.
         return loaded("create") || loaded("copycats") || loaded("framedblocks") || loaded("framedblocks_fabric")
-                || loaded("reframed") || domum() || loaded("functionalstorage") || loaded("ae2");
+                || loaded("reframed") || domum() || loaded("functionalstorage") || loaded("ae2")
+                || loaded("oritech_reframed");
     }
 
     public static boolean clientRenderer() {

@@ -37,6 +37,7 @@ JourneyMap 1.21.1-6.0.11 and VoxelMap-Updated 1.17.1 both register the same worl
 | Create Copycats++ | 3.0.11 | Unverified | Single material, or the top part followed by the first populated part in key order |
 | FramedBlocks | 10.6.3 | FramedBlocks Fabric 1.1.6 | Primary block camouflage, falling back to the second slot |
 | ReFramed | — | 1.6.6.3 | First theme, then the second if the first is empty |
+| Oritech ReFramed | 1.0.0 with Oritech 1.2.14 | — | Facade on a framed item, fluid or energy pipe or superconductor, including machine connections |
 | Functional Storage | 1.5.7 | 2.0.1 | Framed drawers and controllers use the side material, or the front when facing up |
 | Applied Energistics 2 | 19.2.20 | 19.2.18-alpha.1 | Upward-facing cable facade. Side-only facades leave the cable unchanged. |
 | Domum Ornamentum | 1.0.231 and 1.0.237-snapshot | — | Main crafting component, then another applied component if the main one is missing |

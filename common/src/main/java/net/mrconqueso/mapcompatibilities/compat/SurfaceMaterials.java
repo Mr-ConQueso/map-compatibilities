@@ -2,6 +2,7 @@ package net.mrconqueso.mapcompatibilities.compat;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
@@ -9,8 +10,16 @@ import org.jetbrains.annotations.Nullable;
 final class SurfaceMaterials {
     private SurfaceMaterials() {}
 
-    static boolean supports(ResourceLocation id) {
+    static boolean supports(ResourceLocation id, boolean oritechReframed) {
         return switch (id.getNamespace()) {
+            // The addon stores facades on Oritech's own blocks, including machine connections.
+            case "oritech" -> oritechReframed && switch (id.getPath()) {
+                case "framed_item_pipe", "framed_item_pipe_connection",
+                     "framed_fluid_pipe", "framed_fluid_pipe_connection",
+                     "framed_energy_pipe", "framed_energy_pipe_connection",
+                     "framed_superconductor", "framed_superconductor_connection" -> true;
+                default -> false;
+            };
             case "create" -> id.getPath().startsWith("copycat_");
             case "copycats", "framedblocks", "framedblocks_fabric", "reframed" -> true;
             default -> false;
@@ -21,6 +30,12 @@ final class SurfaceMaterials {
     static BlockState resolve(ResourceLocation id, @Nullable CompoundTag tag) {
         if (tag == null) {
             return null;
+        }
+        if (id.getNamespace().equals("oritech")) {
+            // An empty current compound explicitly clears a previous facade.
+            String key = tag.contains("oritech_reframed:pipe_facade", Tag.TAG_COMPOUND)
+                    ? "oritech_reframed:pipe_facade" : "eotf_space:pipe_facade";
+            return read(tag.getCompound(key).getCompound("Material"));
         }
         if (id.getNamespace().equals("reframed")) {
             // ReFramedDoubleEntity adds a second theme to the single-theme format.

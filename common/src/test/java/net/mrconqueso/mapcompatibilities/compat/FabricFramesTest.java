@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 class FabricFramesTest extends MinecraftTest {
     private static BlockState resolve(String block, String tag) throws Exception {
         var id = ResourceLocation.parse(block);
-        assertTrue(SurfaceMaterials.supports(id));
+        assertTrue(SurfaceMaterials.supports(id, false));
         return SurfaceMaterials.resolve(id, TagParser.parseTag(tag));
     }
 
