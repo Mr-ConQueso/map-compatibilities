@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.Shadow;
         FramedControllerExtensionTile.class
 }, remap = false)
 abstract class StorageDesignMixin implements StorageMaterials.Design {
-    @Shadow
+    @Shadow(remap = false)
     public abstract FramedDrawerModelData getFramedDrawerModelData();
 
     @Override
