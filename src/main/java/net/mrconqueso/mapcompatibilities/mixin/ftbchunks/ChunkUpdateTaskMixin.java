@@ -1,0 +1,22 @@
+package net.mrconqueso.mapcompatibilities.mixin.ftbchunks;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import dev.ftb.mods.ftbchunks.client.map.ChunkUpdateTask;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.mrconqueso.mapcompatibilities.compat.MaterialSnapshot;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(value = ChunkUpdateTask.class, remap = false)
+abstract class ChunkUpdateTaskMixin {
+    @WrapOperation(method = "runMapTask", require = 0, at = @At(value = "INVOKE", target =
+            "Lnet/minecraft/world/level/chunk/ChunkAccess;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))
+    private BlockState mapcompatibilities$mapState(ChunkAccess access, BlockPos pos, Operation<BlockState> original) {
+        BlockState state = original.call(access, pos);
+        return access instanceof LevelChunk chunk ? MaterialSnapshot.mapState(chunk, pos, state) : state;
+    }
+}

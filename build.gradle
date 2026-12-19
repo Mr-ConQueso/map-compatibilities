@@ -36,6 +36,18 @@ repositories {
     exclusiveContent {
         forRepository {
             maven {
+                name = "FTB"
+                url = uri("https://maven.ftb.dev/releases")
+            }
+        }
+        filter {
+            includeGroup("dev.ftb.mods")
+        }
+    }
+
+    exclusiveContent {
+        forRepository {
+            maven {
                 name = "Modrinth"
                 url = uri("https://api.modrinth.com/maven")
             }
@@ -123,6 +135,7 @@ dependencies {
     // Distant Horizons 3.3.3-1.21.1 includes API 7.2.0.
     compileOnly "maven.modrinth:uCdwusMi:9w34y8ai"
 
+    compileOnly("dev.ftb.mods:ftb-chunks-neoforge:2101.1.25") { transitive = false }
     compileOnly "curse.maven:xaeros-world-map-317780:9067277"
     compileOnly("maven.modrinth:cO40ZIg3:FWnouoF2") { transitive = false } // Functional Storage 1.5.7
     compileOnly("maven.modrinth:XxWD5pD3:7Ac6mXbf") { transitive = false } // Applied Energistics 2 19.2.20

@@ -20,6 +20,7 @@ public final class MaterialUpdates {
     private static boolean clientEnabled;
     private static boolean dhEnabled;
     private static boolean worldMapEnabled;
+    private static boolean ftbEnabled;
 
     private MaterialUpdates() {}
 
@@ -27,6 +28,7 @@ public final class MaterialUpdates {
         clientEnabled = CompatMods.clientRenderer();
         dhEnabled = CompatMods.distantHorizons();
         worldMapEnabled = CompatMods.worldMap();
+        ftbEnabled = CompatMods.ftbChunks();
         NeoForge.EVENT_BUS.addListener(MaterialUpdates::levelLoaded);
         NeoForge.EVENT_BUS.addListener(MaterialUpdates::levelUnloaded);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, MaterialUpdates::chunkLoaded);
@@ -73,13 +75,8 @@ public final class MaterialUpdates {
             }
             if (level instanceof ServerLevel server && !server.getServer().isSameThread()) {
                 markDirty(chunk);
-            } else if (capture(chunk)) {
-                if (worldMapEnabled && level.isClientSide()) {
-                    XaeroMaterials.invalidate(chunk);
-                }
-                if (dhEnabled) {
-                    retryDhUpdate(chunk);
-                }
+            } else if (capture(chunk) && dhEnabled) {
+                retryDhUpdate(chunk);
             }
         }
     }
@@ -103,6 +100,14 @@ public final class MaterialUpdates {
             return false;
         }
         materials.mapcompatibilities$setMaterials(after);
+        if (chunk.getLevel().isClientSide()) {
+            if (worldMapEnabled) {
+                XaeroMaterials.invalidate(chunk);
+            }
+            if (ftbEnabled) {
+                FtbMaterials.invalidate(chunk, before, after);
+            }
+        }
         return true;
     }
 
@@ -118,13 +123,8 @@ public final class MaterialUpdates {
                 continue;
             }
             LevelChunk chunk = level.getChunkSource().getChunkNow(ChunkPos.getX(pos), ChunkPos.getZ(pos));
-            if (chunk != null && capture(chunk)) {
-                if (worldMapEnabled && level.isClientSide()) {
-                    XaeroMaterials.invalidate(chunk);
-                }
-                if (dhEnabled) {
-                    updates.waiting.put(pos, chunk);
-                }
+            if (chunk != null && capture(chunk) && dhEnabled) {
+                updates.waiting.put(pos, chunk);
             }
         }
 

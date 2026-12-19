@@ -7,6 +7,7 @@ On Minecraft 1.21.1 with NeoForge, maps and distant terrain use a block's applie
 | Renderer | Version checked | Coverage |
 | --- | --- | --- |
 | Vanilla filled maps | 1.21.1 | Server-side surface and pixel colors, including singleplayer |
+| FTB Chunks | 2101.1.25 | Minimap and large map surface selection and color cache |
 | Xaero’s World Map | 1.47.0 | Accurate and Vanilla block colors |
 | Xaero’s Minimap | 26.6.0 | Standalone minimap and setups with World Map |
 | JourneyMap | 1.21.1-6.0.11 | Live map reads and client snapshots built from chunks or Minecraft NBT |
