@@ -1,9 +1,21 @@
 pluginManagement {
     repositories {
+        mavenCentral()
+        maven { url = 'https://libraries.minecraft.net/'; content { includeGroup 'com.mojang' } }
+        maven {
+            url = 'https://maven.architectury.dev/'
+            content {
+                includeGroup 'architectury-plugin'
+                includeGroupByRegex 'dev[.]architectury.*'
+            }
+        }
+        maven {
+            url = 'https://maven2.fabricmc.net/'
+            content { includeGroupByRegex 'net[.]fabricmc.*' }
+        }
+        maven { url = 'https://maven.minecraftforge.net/' }
         gradlePluginPortal()
     }
 }
-
-plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
-}
+rootProject.name = 'mapcompatibilities'
+include 'common', 'fabric', 'forge'

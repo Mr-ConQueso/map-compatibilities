@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "net.mrconqueso.mapcompatibilities.forge.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "net.mrconqueso.mapcompatibilities.mixin.CompatMixinPlugin",
+  "mixins": [
+    "domum.TextureDataMixin",
+    "storage.StorageDesignMixin",
+    "worldid.ForgeRegistrationMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

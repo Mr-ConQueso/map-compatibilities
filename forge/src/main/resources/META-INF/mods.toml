@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="mapcompatibilities"
+version="${version}"
+displayName="Map Compatibilities"
+authors="Mr.ConQueso"
+displayTest="IGNORE_ALL_VERSION"
+description="Uses applied block materials on vanilla maps, modded maps and distant terrain."
+
+[[dependencies.mapcompatibilities]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mapcompatibilities]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"

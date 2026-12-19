@@ -1,0 +1,21 @@
+architectury {
+    platformSetupLoomIde()
+    forge()
+}
+
+loom.forge {
+    mixinConfig 'mapcompatibilities.mixins.json'
+    mixinConfig 'mapcompatibilities.forge.mixins.json'
+}
+
+dependencies {
+    forge "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    include(implementation("io.github.llamalad7:mixinextras-forge:${mixinextras_version}"))
+
+    compileOnly 'maven.modrinth:wkzK5379:aZ8lXkb9'
+    compileOnly 'maven.modrinth:uCdwusMi:OyenP0BB'
+    compileOnly 'curse.maven:domum-ornamentum-527361:8765962'
+    compileOnly 'maven.modrinth:cO40ZIg3:XJ0p2eID'
+}
+
+apply from: rootProject.file('gradle/platform.gradle')

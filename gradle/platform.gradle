@@ -1,0 +1,25 @@
+apply plugin: 'com.github.johnrengelman.shadow'
+def platform = project.name.capitalize()
+configurations {
+    commonCode
+    transformedCommon
+    compileClasspath.extendsFrom commonCode
+    runtimeClasspath.extendsFrom commonCode
+    named("development${platform}") { extendsFrom commonCode }
+}
+
+dependencies {
+    commonCode(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    transformedCommon(project(path: ':common', configuration: "transformProduction${platform}")) {
+        transitive = false
+    }
+}
+
+shadowJar {
+    configurations = [project.configurations.transformedCommon]
+    archiveClassifier = 'dev-shadow'
+}
+remapJar {
+    inputFile.set shadowJar.archiveFile
+    dependsOn shadowJar
+}

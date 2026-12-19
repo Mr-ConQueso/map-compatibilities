@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "net.mrconqueso.mapcompatibilities.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "net.mrconqueso.mapcompatibilities.mixin.CompatMixinPlugin",
+  "mixins": [
+    "LevelChunkMixin",
+    "MapItemMixin",
+    "ServerLevelMixin",
+    "dh.ChunkTagParserMixin",
+    "dh.ChunkUpdateQueueMixin",
+    "dh.LodDataBuilderMixin"
+  ],
+  "client": [
+    "worldid.VoxelMapRequestMixin",
+    "worldid.JourneyMapResponseMixin",
+    "ClientLevelMixin",
+    "ClientPacketListenerMixin",
+    "voxelmap.MapMixin",
+    "voxelmap.PersistentMapMixin",
+    "ftbchunks.HeightUtilsMixin",
+    "ftbchunks.ChunkUpdateTaskMixin",
+    "journeymap.ChunkMDMixin",
+    "journeymap.SnapshotAccessor",
+    "journeymap.SnapshotMixin",
+    "minimap.MinimapWriterMixin",
+    "xaero.MapWriterMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

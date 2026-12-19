@@ -1,0 +1,15 @@
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    include(implementation("io.github.llamalad7:mixinextras-fabric:${mixinextras_version}"))
+
+    compileOnly 'maven.modrinth:wkzK5379:aZ8lXkb9'
+    modCompileOnly('maven.modrinth:uCdwusMi:OyenP0BB') { transitive = false }
+}
+
+apply from: rootProject.file('gradle/platform.gradle')

@@ -1,0 +1,19 @@
+architectury {
+    common 'fabric', 'forge'
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    // These integrations expose named class and method signatures on Forge 1.20.1.
+    compileOnly 'maven.modrinth:uCdwusMi:OyenP0BB' // Distant Horizons 3.4.1
+    compileOnly 'maven.modrinth:NcUtCpym:KtEupJvB' // Xaero's World Map 1.47.0
+    compileOnly 'maven.modrinth:wkzK5379:aZ8lXkb9' // VoxelMap-Updated 1.17.1
+    compileOnly 'maven.modrinth:XxWD5pD3:QRpVsqDI' // Applied Energistics 2 15.4.12
+    compileOnly('dev.ftb.mods:ftb-chunks-forge:2001.3.9') { transitive = false }
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+test {
+    useJUnitPlatform()
+}
