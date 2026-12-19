@@ -8,6 +8,7 @@
     "LevelChunkMixin",
     "LevelMixin",
     "MapItemMixin",
+    "ServerChunkCacheMixin",
     "ServerLevelMixin",
     "domum.TextureDataMixin",
     "dh.ChunkTagParserMixin",

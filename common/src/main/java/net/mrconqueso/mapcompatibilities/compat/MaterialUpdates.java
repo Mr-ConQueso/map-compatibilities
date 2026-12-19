@@ -5,6 +5,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.ChunkSource;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.jetbrains.annotations.Nullable;
 
@@ -24,6 +25,16 @@ public final class MaterialUpdates {
 
     private static MaterialUpdates of(Level level) {
         return ((Owner) level).mapcompatibilities$updates();
+    }
+
+    public static void markDirtyIfSupported(ChunkSource source, BlockPos pos) {
+        LevelChunk chunk = source.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        if (chunk != null) {
+            var state = chunk.getBlockState(pos);
+            if (state.hasBlockEntity() && ChunkMaterials.supports(state.getBlock())) {
+                markDirty(chunk);
+            }
+        }
     }
 
     public static void markDirty(LevelChunk chunk) {
