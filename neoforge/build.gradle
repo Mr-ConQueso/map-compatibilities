@@ -1,0 +1,9 @@
+architectury {
+    platformSetupLoomIde()
+    neoForge()
+}
+
+dependencies {
+    neoForge "net.neoforged:neoforge:${neo_version}"
+}
+configurations.developmentNeoForge.extendsFrom configurations.common

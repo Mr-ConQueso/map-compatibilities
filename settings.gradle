@@ -1,9 +1,13 @@
 pluginManagement {
     repositories {
         gradlePluginPortal()
+        mavenCentral()
+        maven { url = 'https://maven.architectury.dev/' }
+        maven { url = 'https://maven.neoforged.net/releases/' }
+        maven { url = 'https://maven2.fabricmc.net/' }
+        maven { url = 'https://maven.minecraftforge.net/' }
     }
 }
 
-plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
-}
+rootProject.name = 'mapcompatibilities'
+include 'common', 'fabric', 'neoforge'

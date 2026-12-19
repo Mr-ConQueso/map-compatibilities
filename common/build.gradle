@@ -1,0 +1,41 @@
+architectury {
+    common(['fabric', 'neoforge'])
+}
+
+dependencies {
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+dependencies {
+    // All four integrations are only linked when present. Their Minecraft
+    // references already use the public 26.2 names on both loaders.
+    compileOnly('maven.modrinth:XxWD5pD3:XC5aMAdH') { transitive = false } // AE2
+    compileOnly('maven.modrinth:uCdwusMi:P7LAZZ88') { transitive = false } // Distant Horizons
+    compileOnly('maven.modrinth:wkzK5379:JDE8VFTI') { transitive = false } // VoxelMap
+    compileOnly('maven.modrinth:NcUtCpym:o0qOn8Bp') { transitive = false } // Xaero's World Map
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            ivy {
+                url = uri('https://github.com/unknown-wq/Domum-Ornamentum/releases/download/')
+                patternLayout { artifact '26.2/[artifact]-26.2-[revision].[ext]' }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeGroup 'io.github.unknown-wq' }
+    }
+}
+
+dependencies {
+    def domum = 'io.github.unknown-wq:domum_ornamentum:1.0.0'
+    compileOnly domum
+    testImplementation domum
+}
