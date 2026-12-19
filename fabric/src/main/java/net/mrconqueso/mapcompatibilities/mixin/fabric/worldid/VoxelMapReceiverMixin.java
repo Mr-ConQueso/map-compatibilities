@@ -15,7 +15,9 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class VoxelMapReceiverMixin {
     // JourneyMap decodes the response and forwards the world ID to VoxelMap on both paths.
     @WrapOperation(method = "initClient", at = @At(value = "INVOKE",
-            target = "Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking;registerGlobalReceiver"))
+            target = "Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking;registerGlobalReceiver"
+                    + "(Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;"
+                    + "Lnet/fabricmc/fabric/api/client/networking/v1/ClientPlayNetworking$PlayPayloadHandler;)Z"))
     private static boolean mapcompatibilities$sharePlayReceiver(CustomPacketPayload.Type<?> type,
             ClientPlayNetworking.PlayPayloadHandler<?> handler, Operation<Boolean> original) {
         return !type.id().equals(ResourceLocation.fromNamespaceAndPath("worldinfo", "world_id"))
@@ -23,7 +25,9 @@ abstract class VoxelMapReceiverMixin {
     }
 
     @WrapOperation(method = "initClient", at = @At(value = "INVOKE",
-            target = "Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking;registerGlobalReceiver"))
+            target = "Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking;registerGlobalReceiver"
+                    + "(Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;"
+                    + "Lnet/fabricmc/fabric/api/client/networking/v1/ClientConfigurationNetworking$ConfigurationPayloadHandler;)Z"))
     private static boolean mapcompatibilities$shareConfigurationReceiver(CustomPacketPayload.Type<?> type,
             ClientConfigurationNetworking.ConfigurationPayloadHandler<?> handler, Operation<Boolean> original) {
         return !type.id().equals(ResourceLocation.fromNamespaceAndPath("worldinfo", "world_id"))

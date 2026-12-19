@@ -15,7 +15,10 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class VoxelMapRegistrationMixin {
     // JourneyMap already registers this payload for both directions during configuration and play.
     @WrapOperation(method = "initCommon", at = @At(value = "INVOKE",
-            target = "Lnet/fabricmc/fabric/api/networking/v1/PayloadTypeRegistry;register"))
+            target = "Lnet/fabricmc/fabric/api/networking/v1/PayloadTypeRegistry;register"
+                    + "(Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$Type;"
+                    + "Lnet/minecraft/network/codec/StreamCodec;)"
+                    + "Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload$TypeAndCodec;"))
     private static CustomPacketPayload.TypeAndCodec<?, ?> mapcompatibilities$shareWorldId(
             PayloadTypeRegistry<?> registry, CustomPacketPayload.Type<?> type, StreamCodec<?, ?> codec,
             Operation<CustomPacketPayload.TypeAndCodec<?, ?>> original) {
