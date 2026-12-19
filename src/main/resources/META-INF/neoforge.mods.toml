@@ -27,7 +27,7 @@ authors="Mr.ConQueso"
 
 description='''
 Shows applied materials from Create copycats, Copycats++, FramedBlocks and Domum Ornamentum
-in Xaero's World Map and Minimap, JourneyMap and Distant Horizons. All integrations are optional.
+in vanilla filled maps, Xaero's World Map and Minimap, JourneyMap and Distant Horizons. All integrations are optional.
 '''
 
 [[mixins]]

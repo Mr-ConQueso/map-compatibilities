@@ -5,6 +5,7 @@
   "plugin": "net.mrconqueso.mapcompatibilities.mixin.CompatMixinPlugin",
   "mixins": [
     "LevelChunkMixin",
+    "MapItemMixin",
     "ServerLevelMixin",
     "domum.TextureDataMixin",
     "dh.ChunkTagParserMixin",

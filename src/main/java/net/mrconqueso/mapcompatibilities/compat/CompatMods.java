@@ -7,8 +7,12 @@ public final class CompatMods {
     private CompatMods() {}
 
     public static boolean enabled() {
-        return (domum() || loaded("create") || loaded("copycats") || loaded("framedblocks"))
-                && (distantHorizons() || worldMap() || minimap() || journeyMap());
+        // Vanilla filled maps sample the server world even without any map mod.
+        return domum() || loaded("create") || loaded("copycats") || loaded("framedblocks");
+    }
+
+    public static boolean clientRenderer() {
+        return distantHorizons() || worldMap() || minimap() || journeyMap();
     }
 
     public static boolean domum() {

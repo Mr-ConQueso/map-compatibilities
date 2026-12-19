@@ -17,12 +17,14 @@ import org.jetbrains.annotations.Nullable;
 
 public final class MaterialUpdates {
     private static final Map<Level, PendingUpdates> LEVELS = new ConcurrentHashMap<>();
+    private static boolean clientEnabled;
     private static boolean dhEnabled;
     private static boolean worldMapEnabled;
 
     private MaterialUpdates() {}
 
     public static void register() {
+        clientEnabled = CompatMods.clientRenderer();
         dhEnabled = CompatMods.distantHorizons();
         worldMapEnabled = CompatMods.worldMap();
         NeoForge.EVENT_BUS.addListener(MaterialUpdates::levelLoaded);
@@ -54,7 +56,7 @@ public final class MaterialUpdates {
     }
 
     private static void levelLoaded(LevelEvent.Load event) {
-        if (event.getLevel() instanceof Level level) {
+        if (event.getLevel() instanceof Level level && (!level.isClientSide() || clientEnabled)) {
             LEVELS.computeIfAbsent(level, ignored -> new PendingUpdates());
         }
     }
@@ -66,6 +68,9 @@ public final class MaterialUpdates {
     private static void chunkLoaded(ChunkEvent.Load event) {
         if (event.getChunk() instanceof LevelChunk chunk) {
             Level level = chunk.getLevel();
+            if (level.isClientSide() && !clientEnabled) {
+                return;
+            }
             if (level instanceof ServerLevel server && !server.getServer().isSameThread()) {
                 markDirty(chunk);
             } else if (capture(chunk)) {
